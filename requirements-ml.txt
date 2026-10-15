@@ -3,6 +3,7 @@ transformers
 datasets
 accelerate
 sentencepiece
+protobuf
 scikit-learn
 evaluate
 pm4py

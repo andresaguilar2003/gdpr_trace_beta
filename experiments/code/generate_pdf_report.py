@@ -22,8 +22,15 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RESULTS_DIR = ROOT / "experiments" / "results"
+DEFAULT_RESULTS_DIR = ROOT / "results_LLM"
 DEFAULT_OUTPUT_PATH = DEFAULT_RESULTS_DIR / "Executive_Experiment_Report.pdf"
+MODEL_DISPLAY_NAMES = {
+    "phi3": "Phi-3",
+    "roberta": "RoBERTa",
+    "deberta": "DeBERTa-v3-small",
+    "electra": "ELECTRA-small",
+}
+MODEL_ORDER = ["phi3", "roberta", "deberta", "electra"]
 
 CONTEXT_ACCEPTABLE_KEYWORDS = {
     "medical_treatment": [
@@ -415,15 +422,44 @@ def image_pair_table(
     return table
 
 
+def append_confusion_matrix_pairs(story, results_dir, styles, task_prefix, models):
+    """Append all available model confusion matrices in compact two-column pairs."""
+    for index in range(0, len(models), 2):
+        left_model = models[index]
+        right_model = models[index + 1] if index + 1 < len(models) else None
+        left_label = MODEL_DISPLAY_NAMES.get(left_model, left_model)
+        left_path = results_dir / f"{task_prefix}_{left_model}_confusion_matrix.png"
+
+        if right_model is None:
+            story.append(Paragraph(f"{left_label} confusion matrix", styles["Small"]))
+            story.append(image_flowable(left_path, max_height=8.0 * cm))
+            continue
+
+        right_label = MODEL_DISPLAY_NAMES.get(right_model, right_model)
+        right_path = results_dir / f"{task_prefix}_{right_model}_confusion_matrix.png"
+        story.append(image_pair_table(
+            f"{left_label} confusion matrix",
+            left_path,
+            f"{right_label} confusion matrix",
+            right_path,
+            styles,
+            max_image_height=7.2 * cm,
+        ))
+        story.append(Spacer(1, 0.15 * cm))
+
+
 def build_summary_rows(metrics_rows):
     ordered = sorted(metrics_rows, key=lambda row: (row["task"], row["model"]))
     return [
         [
             row["task"],
-            row["model"],
+            MODEL_DISPLAY_NAMES.get(row["model"], row["model"]),
             metric_value(row, "accuracy"),
             metric_value(row, "f1_macro"),
+            metric_value(row, "f2_macro"),
             metric_value(row, "f1_weighted"),
+            metric_value(row, "f2_weighted"),
+            metric_value(row, "mean_execution_time_ms"),
         ]
         for row in ordered
     ]
@@ -461,13 +497,21 @@ def read_text(path):
     return path.read_text(encoding="utf-8", errors="replace").strip()
 
 
-def append_classification_reports(story, results_dir, styles, task_prefix, title):
+def append_classification_reports(story, results_dir, styles, task_prefix, title, models):
     story.append(Paragraph(title, styles["Small"]))
 
-    for model in ["phi3", "roberta"]:
+    for model in dict.fromkeys(models):
         report_path = results_dir / f"{task_prefix}_{model}_classification_report.txt"
-        story.append(Paragraph(f"{model.upper()} classification report", styles["Small"]))
+        label = MODEL_DISPLAY_NAMES.get(model, model)
+        story.append(Paragraph(f"{label} classification report", styles["Small"]))
         story.append(Preformatted(read_text(report_path), styles["CodeBlock"]))
+
+
+def ordered_models(metrics_rows):
+    present = {row.get("model") for row in metrics_rows}
+    return [model for model in MODEL_ORDER if model in present] + sorted(
+        model for model in present if model not in MODEL_ORDER
+    )
 
 
 def build_prediction_comparison_rows(
@@ -477,6 +521,7 @@ def build_prediction_comparison_rows(
     truth_column="y_true",
     prediction_column="y_pred",
     truth_formatter=None,
+    models=None,
 ):
     rows = load_csv(csv_path)
     grouped = {}
@@ -499,29 +544,29 @@ def build_prediction_comparison_rows(
             "impact": row.get("y_pred", ""),
         }
 
+    models = models or sorted({row.get("model", "") for row in rows})
     comparison_rows = []
 
     for (dataset, item, y_true), predictions in grouped.items():
-        phi3_data = predictions.get("phi3", {})
-        roberta_data = predictions.get("roberta", {})
-        phi3 = phi3_data.get("display", "n/a")
-        roberta = roberta_data.get("display", "n/a")
-        phi3_impact = phi3_data.get("impact", "")
-        roberta_impact = roberta_data.get("impact", "")
+        model_predictions = {
+            model: predictions.get(model, {}).get("display", "n/a")
+            for model in models
+        }
+        impacts = {
+            model: predictions.get(model, {}).get("impact", "")
+            for model in models
+        }
         has_disagreement = (
-            phi3 != roberta
-            or phi3 != y_true
-            or roberta != y_true
-            or phi3_impact not in {"", "0_COMPLIANT"}
-            or roberta_impact not in {"", "0_COMPLIANT"}
+            len(set(model_predictions.values())) > 1
+            or any(value != y_true for value in model_predictions.values())
+            or any(value not in {"", "0_COMPLIANT"} for value in impacts.values())
         )
 
         comparison_rows.append({
             "dataset": dataset,
             "item": item,
             "y_true": y_true,
-            "phi3": phi3,
-            "roberta": roberta,
+            "predictions": model_predictions,
             "has_disagreement": has_disagreement,
         })
 
@@ -540,8 +585,7 @@ def build_prediction_comparison_rows(
             row["dataset"],
             row["item"],
             row["y_true"],
-            row["phi3"],
-            row["roberta"],
+            *[row["predictions"][model] for model in models],
         ]
         for row in selected
     ]
@@ -559,6 +603,7 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
     metrics_rows = load_csv(metrics_path)
     evaluation = load_json(results_dir / "evaluation_results.json")
     styles = build_styles()
+    model_names = ordered_models(metrics_rows)
 
     doc = SimpleDocTemplate(
         str(output_path),
@@ -574,14 +619,14 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
     run_date = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     story.append(Spacer(1, 2.0 * cm))
-    story.append(Paragraph("Phi-3 vs RoBERTa Evaluation", styles["CoverTitle"]))
+    story.append(Paragraph("GDPR Model Evaluation", styles["CoverTitle"]))
     story.append(Paragraph("Executive Experiment Report", styles["CoverSubtitle"]))
     story.append(Paragraph(f"Generated on: {run_date}", styles["CoverSubtitle"]))
     story.append(Spacer(1, 0.6 * cm))
     story.append(Paragraph(
-        "Objective: compare the previous Phi-3 inference pipeline against the current "
-        "RoBERTa pipeline for GDPR dataset-context inference and ActivityType classification "
-        "over real Process Mining event logs.",
+        "Objective: compare Phi-3, RoBERTa, DeBERTa-v3-small and ELECTRA-small "
+        "for GDPR dataset-context inference and ActivityType classification over real "
+        "Process Mining event logs.",
         styles["Body"],
     ))
 
@@ -607,14 +652,14 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
 
     story.append(Paragraph("1. Executive Summary", styles["SectionTitle"]))
     story.append(Paragraph(
-        "The table below consolidates the key metrics from the two evaluated tasks: "
-        "global context inference and individual activity typing.",
+        "The table below consolidates accuracy, F1, recall-oriented F2, and mean batch "
+        "inference time for global context inference and individual activity typing.",
         styles["Body"],
     ))
     story.append(make_table(
         build_summary_rows(metrics_rows),
-        ["Task", "Model", "Accuracy", "F1 Macro", "F1 Weighted"],
-        widths=[3.6 * cm, 3.0 * cm, 2.5 * cm, 2.7 * cm, 2.9 * cm],
+        ["Task", "Model", "Accuracy", "F1 Macro", "F2 Macro", "F1 Weighted", "F2 Weighted", "Mean ms"],
+        widths=[2.0 * cm, 2.5 * cm, 1.8 * cm, 1.8 * cm, 1.8 * cm, 1.8 * cm, 1.8 * cm, 1.8 * cm],
     ))
 
     story.append(PageBreak())
@@ -632,15 +677,12 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
         results_dir / "context_metrics_comparison.png",
         max_height=7.5 * cm,
     ))
-    story.append(Spacer(1, 0.25 * cm))
-    story.append(image_pair_table(
-        "Context confusion matrix - Phi-3",
-        results_dir / "context_phi3_confusion_matrix.png",
-        "Context confusion matrix - RoBERTa",
-        results_dir / "context_roberta_confusion_matrix.png",
-        styles,
-        max_image_height=7.2 * cm,
+    story.append(image_flowable(
+        results_dir / "context_execution_time_comparison.png",
+        max_height=6.5 * cm,
     ))
+    story.append(Spacer(1, 0.25 * cm))
+    append_confusion_matrix_pairs(story, results_dir, styles, "context", model_names)
     story.append(Spacer(1, 0.2 * cm))
     append_classification_reports(
         story,
@@ -648,6 +690,7 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
         styles,
         task_prefix="context",
         title="Detailed context impact classification reports",
+        models=[row["model"] for row in metrics_rows if row["task"] == "context"],
     )
 
     story.append(PageBreak())
@@ -663,16 +706,13 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
             results_dir / "activity_type_metrics_comparison.png",
             max_height=7.0 * cm,
         ),
-        Spacer(1, 0.25 * cm),
-        image_pair_table(
-            "ActivityType confusion matrix - Phi-3",
-            results_dir / "activity_type_phi3_confusion_matrix.png",
-            "ActivityType confusion matrix - RoBERTa",
-            results_dir / "activity_type_roberta_confusion_matrix.png",
-            styles,
-            max_image_height=8.0 * cm,
+        image_flowable(
+            results_dir / "activity_type_execution_time_comparison.png",
+            max_height=6.0 * cm,
         ),
+        Spacer(1, 0.25 * cm),
     ]))
+    append_confusion_matrix_pairs(story, results_dir, styles, "activity_type", model_names)
     story.append(Spacer(1, 0.2 * cm))
     append_classification_reports(
         story,
@@ -680,6 +720,7 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
         styles,
         task_prefix="activity_type",
         title="Detailed ActivityType classification reports",
+        models=[row["model"] for row in metrics_rows if row["task"] == "activity_type"],
     )
 
     story.append(PageBreak())
@@ -699,12 +740,15 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
         prediction_column="predicted_value",
         truth_formatter=format_context_ground_truth,
         max_rows=24,
+        models=model_names,
     )
     story.append(Paragraph("Context predictions sample", styles["Small"]))
     story.append(make_compact_table(
         context_prediction_rows,
-        ["Dataset", "Field", "Ground Truth", "Phi-3", "RoBERTa"],
-        widths=[1.8 * cm, 2.8 * cm, 5.2 * cm, 3.5 * cm, 3.5 * cm],
+        ["Dataset", "Field", "Ground Truth"] + [MODEL_DISPLAY_NAMES.get(model, model) for model in model_names],
+        # Keep the four-model appendix within the printable A4 width. Paragraph
+        # cells in ``make_compact_table`` wrap long GDPR labels automatically.
+        widths=[1.2 * cm, 1.6 * cm, 3.0 * cm] + [2.7 * cm] * len(model_names),
     ))
 
     story.append(Spacer(1, 0.35 * cm))
@@ -713,42 +757,26 @@ def generate_pdf_report(results_dir=DEFAULT_RESULTS_DIR, output_path=DEFAULT_OUT
         results_dir / "activity_predictions.csv",
         item_column="activity",
         max_rows=28,
+        models=model_names,
     )
     story.append(Paragraph("ActivityType predictions sample", styles["Small"]))
     story.append(make_compact_table(
         activity_prediction_rows,
-        ["Dataset", "Activity / Field", "Ground Truth", "Phi-3", "RoBERTa"],
-        widths=[2.0 * cm, 4.8 * cm, 3.5 * cm, 3.2 * cm, 3.2 * cm],
+        ["Dataset", "Activity / Field", "Ground Truth"] + [MODEL_DISPLAY_NAMES.get(model, model) for model in model_names],
+        widths=[1.2 * cm, 2.5 * cm, 2.5 * cm] + [2.6 * cm] * len(model_names),
     ))
 
     story.append(PageBreak())
 
     story.append(Paragraph("5. Conclusion", styles["SectionTitle"]))
     best_model, best_score, averages = best_global_model(metrics_rows)
-    roberta_score = averages.get("roberta")
-    phi3_score = averages.get("phi3")
-
-    if roberta_score is not None and phi3_score is not None and roberta_score >= phi3_score:
-        conclusion = (
-            f"RoBERTa obtains the best global weighted F1 score ({roberta_score:.3f}) "
-            f"against Phi-3 ({phi3_score:.3f}). This supports the working hypothesis: "
-            "RoBERTa provides a more stable regulatory classification layer because it "
-            "uses constrained zero-shot classification plus domain heuristics instead of "
-            "free-form JSON generation."
-        )
-    elif roberta_score is not None and phi3_score is not None:
-        conclusion = (
-            f"Phi-3 obtains the highest global weighted F1 score ({phi3_score:.3f}) "
-            f"against RoBERTa ({roberta_score:.3f}) in this run. Even so, RoBERTa remains "
-            "operationally attractive for regulatory stability because its predictions are "
-            "constrained to explicit labels and are less exposed to malformed generative output."
-        )
-    else:
-        conclusion = (
-            f"The best available model in this run is {best_model} with global weighted F1 "
-            f"{best_score:.3f}. If Phi-3 was skipped or failed, the report should be read as "
-            "a RoBERTa-only validation run."
-        )
+    best_label = MODEL_DISPLAY_NAMES.get(best_model, best_model)
+    conclusion = (
+        f"The best available model in this run is {best_label}, with a mean weighted F1 "
+        f"score of {best_score:.3f} across the two tasks. The accompanying F2 and mean "
+        "execution-time values should be considered jointly: F2 prioritises recall of GDPR "
+        "conditions, whereas latency quantifies the operational cost of the selected model."
+    )
 
     story.append(Paragraph(conclusion, styles["Body"]))
 

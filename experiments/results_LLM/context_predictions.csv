@@ -1,0 +1,89 @@
+dataset,model,field,y_true,y_pred,expected_value,acceptable_values,predicted_value,mean_execution_time_ms,timing_repetitions
+sepsis,phi3,purpose,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,healthcare_monitoring_and_treatment,17502.07939001266,10
+sepsis,phi3,legal_basis,0_COMPLIANT,1_VIOLATION,legal_obligation,legal_obligation | legal | obligation | compliance | required_by_law | regulation,consent,17502.07939001266,10
+sepsis,phi3,data_category,0_COMPLIANT,0_COMPLIANT,health,health | medical | clinical | hospital | patient | special_categories | special_category | sepsis,health,17502.07939001266,10
+sepsis,phi3,data_subject_type,0_COMPLIANT,1_VIOLATION,patient,patient | data_subject | individual | person,none,17502.07939001266,10
+sepsis,phi3,processing_operation,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,treatment_and_monitoring,17502.07939001266,10
+sepsis,phi3,retention_period,0_COMPLIANT,2_WARNING,legal_requirement,legal_requirement | required_by_law | regulation | compliance | healthcare | medical,until_the_patient_is_discharged,17502.07939001266,10
+sepsis,phi3,processing_domain,0_COMPLIANT,0_COMPLIANT,healthcare,healthcare | health | medical | hospital | clinical | patient | sepsis,hospital,17502.07939001266,10
+sepsis,phi3,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,17502.07939001266,10
+sepsis,phi3,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,17502.07939001266,10
+sepsis,phi3,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,17502.07939001266,10
+sepsis,phi3,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,17502.07939001266,10
+bpi2017,phi3,purpose,0_COMPLIANT,0_COMPLIANT,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,to_process_personal_data_for_the_completion_of_loan_applications_and_to_manage_leads_and_offers_in_the_financial_domain.,10191.500680032186,10
+bpi2017,phi3,legal_basis,0_COMPLIANT,1_VIOLATION,contract,contract | loan | credit | application | customer | banking,consent,10191.500680032186,10
+bpi2017,phi3,data_category,0_COMPLIANT,0_COMPLIANT,standard,standard | personal | customer | applicant | financial | banking,standard,10191.500680032186,10
+bpi2017,phi3,data_subject_type,0_COMPLIANT,1_VIOLATION,customer,customer | client | applicant | borrower | data_subject,individual,10191.500680032186,10
+bpi2017,phi3,processing_operation,0_COMPLIANT,0_COMPLIANT,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,data_processing_for_loan_application_management_and_lead_handling.,10191.500680032186,10
+bpi2017,phi3,retention_period,0_COMPLIANT,2_WARNING,indefinite,indefinite | necessary | as_long_as_necessary | retained | business_need,not_specified,10191.500680032186,10
+bpi2017,phi3,processing_domain,0_COMPLIANT,0_COMPLIANT,banking,banking | bank | financial | finance | loan | credit | lending,financial_services,10191.500680032186,10
+bpi2017,phi3,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,10191.500680032186,10
+bpi2017,phi3,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,10191.500680032186,10
+bpi2017,phi3,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,10191.500680032186,10
+bpi2017,phi3,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,10191.500680032186,10
+sepsis,roberta,purpose,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,medical_treatment,7481.604680023156,10
+sepsis,roberta,legal_basis,0_COMPLIANT,0_COMPLIANT,legal_obligation,legal_obligation | legal | obligation | compliance | required_by_law | regulation,legal_obligation,7481.604680023156,10
+sepsis,roberta,data_category,0_COMPLIANT,0_COMPLIANT,health,health | medical | clinical | hospital | patient | special_categories | special_category | sepsis,health,7481.604680023156,10
+sepsis,roberta,data_subject_type,0_COMPLIANT,0_COMPLIANT,patient,patient | data_subject | individual | person,patient,7481.604680023156,10
+sepsis,roberta,processing_operation,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,medical_treatment,7481.604680023156,10
+sepsis,roberta,retention_period,0_COMPLIANT,0_COMPLIANT,legal_requirement,legal_requirement | required_by_law | regulation | compliance | healthcare | medical,legal_requirement,7481.604680023156,10
+sepsis,roberta,processing_domain,0_COMPLIANT,0_COMPLIANT,healthcare,healthcare | health | medical | hospital | clinical | patient | sepsis,healthcare,7481.604680023156,10
+sepsis,roberta,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,7481.604680023156,10
+sepsis,roberta,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,7481.604680023156,10
+sepsis,roberta,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,7481.604680023156,10
+sepsis,roberta,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,7481.604680023156,10
+bpi2017,roberta,purpose,0_COMPLIANT,0_COMPLIANT,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,service_delivery,6919.815779989585,10
+bpi2017,roberta,legal_basis,0_COMPLIANT,0_COMPLIANT,contract,contract | loan | credit | application | customer | banking,contract,6919.815779989585,10
+bpi2017,roberta,data_category,0_COMPLIANT,1_VIOLATION,standard,standard | personal | customer | applicant | financial | banking,automated_decision_profiling,6919.815779989585,10
+bpi2017,roberta,data_subject_type,0_COMPLIANT,0_COMPLIANT,customer,customer | client | applicant | borrower | data_subject,data_subject,6919.815779989585,10
+bpi2017,roberta,processing_operation,0_COMPLIANT,0_COMPLIANT,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,service_delivery,6919.815779989585,10
+bpi2017,roberta,retention_period,0_COMPLIANT,0_COMPLIANT,indefinite,indefinite | necessary | as_long_as_necessary | retained | business_need,indefinite,6919.815779989585,10
+bpi2017,roberta,processing_domain,0_COMPLIANT,1_VIOLATION,banking,banking | bank | financial | finance | loan | credit | lending,generic_business_process,6919.815779989585,10
+bpi2017,roberta,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,6919.815779989585,10
+bpi2017,roberta,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,6919.815779989585,10
+bpi2017,roberta,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,6919.815779989585,10
+bpi2017,roberta,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,6919.815779989585,10
+sepsis,deberta,purpose,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,medical_treatment,1741.614930005744,10
+sepsis,deberta,legal_basis,0_COMPLIANT,0_COMPLIANT,legal_obligation,legal_obligation | legal | obligation | compliance | required_by_law | regulation,legal_obligation,1741.614930005744,10
+sepsis,deberta,data_category,0_COMPLIANT,0_COMPLIANT,health,health | medical | clinical | hospital | patient | special_categories | special_category | sepsis,health,1741.614930005744,10
+sepsis,deberta,data_subject_type,0_COMPLIANT,0_COMPLIANT,patient,patient | data_subject | individual | person,patient,1741.614930005744,10
+sepsis,deberta,processing_operation,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,medical_treatment,1741.614930005744,10
+sepsis,deberta,retention_period,0_COMPLIANT,0_COMPLIANT,legal_requirement,legal_requirement | required_by_law | regulation | compliance | healthcare | medical,legal_requirement,1741.614930005744,10
+sepsis,deberta,processing_domain,0_COMPLIANT,0_COMPLIANT,healthcare,healthcare | health | medical | hospital | clinical | patient | sepsis,healthcare,1741.614930005744,10
+sepsis,deberta,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,1741.614930005744,10
+sepsis,deberta,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,1741.614930005744,10
+sepsis,deberta,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,1741.614930005744,10
+sepsis,deberta,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,1741.614930005744,10
+sepsis,electra,purpose,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,medical_treatment,3211.1459399573505,10
+sepsis,electra,legal_basis,0_COMPLIANT,0_COMPLIANT,legal_obligation,legal_obligation | legal | obligation | compliance | required_by_law | regulation,legal_obligation,3211.1459399573505,10
+sepsis,electra,data_category,0_COMPLIANT,0_COMPLIANT,health,health | medical | clinical | hospital | patient | special_categories | special_category | sepsis,health,3211.1459399573505,10
+sepsis,electra,data_subject_type,0_COMPLIANT,0_COMPLIANT,patient,patient | data_subject | individual | person,patient,3211.1459399573505,10
+sepsis,electra,processing_operation,0_COMPLIANT,0_COMPLIANT,medical_treatment,medical_treatment | medical | health | healthcare | hospital | clinical | patient | treatment | sepsis,medical_treatment,3211.1459399573505,10
+sepsis,electra,retention_period,0_COMPLIANT,0_COMPLIANT,legal_requirement,legal_requirement | required_by_law | regulation | compliance | healthcare | medical,legal_requirement,3211.1459399573505,10
+sepsis,electra,processing_domain,0_COMPLIANT,0_COMPLIANT,healthcare,healthcare | health | medical | hospital | clinical | patient | sepsis,healthcare,3211.1459399573505,10
+sepsis,electra,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,3211.1459399573505,10
+sepsis,electra,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,3211.1459399573505,10
+sepsis,electra,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,3211.1459399573505,10
+sepsis,electra,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,3211.1459399573505,10
+bpi2017,deberta,purpose,0_COMPLIANT,0_COMPLIANT,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,contract_execution,1380.808819993399,10
+bpi2017,deberta,legal_basis,0_COMPLIANT,0_COMPLIANT,contract,contract | loan | credit | application | customer | banking,contract,1380.808819993399,10
+bpi2017,deberta,data_category,0_COMPLIANT,1_VIOLATION,standard,standard | personal | customer | applicant | financial | banking,automated_decision_profiling,1380.808819993399,10
+bpi2017,deberta,data_subject_type,0_COMPLIANT,0_COMPLIANT,customer,customer | client | applicant | borrower | data_subject,data_subject,1380.808819993399,10
+bpi2017,deberta,processing_operation,0_COMPLIANT,0_COMPLIANT,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,contract_execution,1380.808819993399,10
+bpi2017,deberta,retention_period,0_COMPLIANT,0_COMPLIANT,indefinite,indefinite | necessary | as_long_as_necessary | retained | business_need,indefinite,1380.808819993399,10
+bpi2017,deberta,processing_domain,0_COMPLIANT,1_VIOLATION,banking,banking | bank | financial | finance | loan | credit | lending,generic_business_process,1380.808819993399,10
+bpi2017,deberta,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,1380.808819993399,10
+bpi2017,deberta,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,1380.808819993399,10
+bpi2017,deberta,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,1380.808819993399,10
+bpi2017,deberta,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,1380.808819993399,10
+bpi2017,electra,purpose,0_COMPLIANT,2_WARNING,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,customer_service,2228.8714999798685,10
+bpi2017,electra,legal_basis,0_COMPLIANT,0_COMPLIANT,contract,contract | loan | credit | application | customer | banking,contract,2228.8714999798685,10
+bpi2017,electra,data_category,0_COMPLIANT,1_VIOLATION,standard,standard | personal | customer | applicant | financial | banking,automated_decision_profiling,2228.8714999798685,10
+bpi2017,electra,data_subject_type,0_COMPLIANT,0_COMPLIANT,customer,customer | client | applicant | borrower | data_subject,data_subject,2228.8714999798685,10
+bpi2017,electra,processing_operation,0_COMPLIANT,2_WARNING,contract_execution,contract_execution | contract | loan | credit | application | offer | banking | financial | service_delivery,customer_service,2228.8714999798685,10
+bpi2017,electra,retention_period,0_COMPLIANT,0_COMPLIANT,indefinite,indefinite | necessary | as_long_as_necessary | retained | business_need,indefinite,2228.8714999798685,10
+bpi2017,electra,processing_domain,0_COMPLIANT,1_VIOLATION,banking,banking | bank | financial | finance | loan | credit | lending,human_resources,2228.8714999798685,10
+bpi2017,electra,has_third_party_recipients,0_COMPLIANT,0_COMPLIANT,false,false | no | none | not_applicable | not_needed,false,2228.8714999798685,10
+bpi2017,electra,international_transfer,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,2228.8714999798685,10
+bpi2017,electra,transfer_safeguard,0_COMPLIANT,0_COMPLIANT,none,none | no | not_applicable | not_needed | no_transfer | no_safeguard,none,2228.8714999798685,10
+bpi2017,electra,consent_status,0_COMPLIANT,0_COMPLIANT,not_needed,not_needed | not_required | none | no,not_needed,2228.8714999798685,10

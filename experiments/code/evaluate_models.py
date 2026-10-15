@@ -1,19 +1,24 @@
 import argparse
 import csv
+import importlib
 import json
 import sys
 import traceback
+import time
+import gc
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pm4py
 import seaborn as sns
+import torch
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
     confusion_matrix,
     precision_recall_fscore_support,
+    fbeta_score,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +33,12 @@ from app.services.trace_context_inferer import TraceContextInferer
 from app.services.activity_classifier import ActivityClassifier
 from app.services.ai.roberta_trace_context_inferer import RobertaTraceContextInferer
 from app.services.ai.roberta_activity_classifier import RobertaActivityClassifier
+from app.services.ai.roberta_client import RobertaClient
+from app.services.ai.deberta_trace_context_inferer import DebertaTraceContextInferer
+from app.services.ai.deberta_activity_classifier import DebertaActivityClassifier
+from app.services.ai.electra_trace_context_inferer import ElectraTraceContextInferer
+from app.services.ai.electra_activity_classifier import ElectraActivityClassifier
+from app.services.ai.hf_zero_shot_client import HuggingFaceZeroShotClient
 from app.specifications.activity_types import ActivityType
 from app.specifications.data_categories import DataCategory
 from generate_pdf_report import generate_pdf_report
@@ -267,10 +278,33 @@ CONTEXT_ACCEPTABLE_KEYWORDS = {
     ],
 }
 
+MODEL_ORDER = ["phi3", "roberta", "deberta", "electra"]
+MODEL_DISPLAY_NAMES = {
+    "phi3": "Phi-3",
+    "roberta": "RoBERTa",
+    "deberta": "DeBERTa-v3-small",
+    "electra": "ELECTRA-small",
+}
+MODEL_CACHE_SIGNATURES = {
+    "phi3": {"implementation": "ollama"},
+    "roberta": {"implementation": "transformers_zero_shot"},
+    "deberta": {
+        "implementation": "transformers_zero_shot_nli",
+        "checkpoint": HuggingFaceZeroShotClient.MODELS["deberta"],
+    },
+    "electra": {
+        "implementation": "transformers_zero_shot_nli",
+        "checkpoint": HuggingFaceZeroShotClient.MODELS["electra"],
+    },
+}
+
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Evaluate Phi-3 vs RoBERTa for GDPR context inference and ActivityType classification."
+        description=(
+            "Evaluate Phi-3, RoBERTa, DeBERTa-v3-small and ELECTRA-small for "
+            "GDPR context inference and ActivityType classification."
+        )
     )
     parser.add_argument(
         "--input-dir",
@@ -282,7 +316,7 @@ def parse_args():
     )
     parser.add_argument(
         "--output-dir",
-        default=str(ROOT / "experiments" / "results"),
+        default=str(ROOT / "experiments" / "results_LLM"),
         help="Directory where metrics, reports and figures will be written.",
     )
     parser.add_argument(
@@ -294,7 +328,35 @@ def parse_args():
     parser.add_argument(
         "--skip-phi3",
         action="store_true",
-        help="Skip Phi-3/Ollama execution and evaluate only RoBERTa.",
+        help="Skip Phi-3/Ollama execution.",
+    )
+    parser.add_argument(
+        "--timing-repetitions",
+        type=int,
+        default=10,
+        help="Number of timed inference repetitions per dataset/task/model batch.",
+    )
+    parser.add_argument(
+        "--hf-device",
+        choices=["auto", "cuda", "cpu"],
+        default="auto",
+        help=(
+            "Execution device for DeBERTa-v3-small and ELECTRA-small. "
+            "'auto' uses CUDA in FP16 when available."
+        ),
+    )
+    parser.add_argument(
+        "--models",
+        default=None,
+        help=(
+            "Comma-separated models to re-evaluate, for example 'deberta,electra'. "
+            "Unselected models are reused from a valid cache when available."
+        ),
+    )
+    parser.add_argument(
+        "--only-missing",
+        action="store_true",
+        help="Evaluate only models with no valid cached result in the output directory.",
     )
     return parser.parse_args()
 
@@ -483,22 +545,42 @@ def context_to_dict(context):
     }
 
 
-def run_context_model(model_name, traces):
+def run_context_model(model_name, traces, hf_device="auto"):
     if model_name == "roberta":
         return RobertaTraceContextInferer.infer_dataset_context(traces)
 
     if model_name == "phi3":
         return TraceContextInferer.infer_dataset_context_with_phi3(traces)
 
+    if model_name == "deberta":
+        return DebertaTraceContextInferer.infer_dataset_context(traces, device=hf_device)
+
+    if model_name == "electra":
+        return ElectraTraceContextInferer.infer_dataset_context(traces, device=hf_device)
+
     raise ValueError(f"Unknown context model: {model_name}")
 
 
-def run_activity_model(model_name, activity_profiles, context_text):
+def run_activity_model(model_name, activity_profiles, context_text, hf_device="auto"):
     if model_name == "roberta":
         return RobertaActivityClassifier.classify(activity_profiles, context_text)
 
     if model_name == "phi3":
         return ActivityClassifier.classify_with_phi3(activity_profiles, context_text)
+
+    if model_name == "deberta":
+        return DebertaActivityClassifier.classify(
+            activity_profiles,
+            context_text,
+            device=hf_device,
+        )
+
+    if model_name == "electra":
+        return ElectraActivityClassifier.classify(
+            activity_profiles,
+            context_text,
+            device=hf_device,
+        )
 
     raise ValueError(f"Unknown activity model: {model_name}")
 
@@ -507,11 +589,94 @@ def safe_run(callable_, error_label):
     try:
         return callable_(), None
     except Exception as exc:
+        traceback.print_exc()
         return None, {
             "label": error_label,
             "error": str(exc),
             "traceback": traceback.format_exc(),
         }
+
+
+def parse_model_selection(args):
+    """Resolve selected models and reject misspelled model identifiers early."""
+    if not args.models:
+        return [model for model in MODEL_ORDER if not (args.skip_phi3 and model == "phi3")]
+
+    selected = [item.strip().lower() for item in args.models.split(",") if item.strip()]
+    unknown = sorted(set(selected) - set(MODEL_ORDER))
+    if unknown:
+        raise ValueError(
+            "Unknown model(s): " + ", ".join(unknown) + ". Available: " + ", ".join(MODEL_ORDER)
+        )
+    if args.skip_phi3 and "phi3" in selected:
+        raise ValueError("--skip-phi3 cannot be combined with --models phi3.")
+    return [model for model in MODEL_ORDER if model in selected]
+
+
+def ensure_model_dependencies(model_name):
+    """Fail clearly before DeBERTa tokeniser/model loading begins."""
+    if model_name != "deberta":
+        return
+
+    missing = []
+    for package in ("sentencepiece", "google.protobuf"):
+        try:
+            importlib.import_module(package)
+        except ImportError:
+            missing.append(package)
+
+    if missing:
+        raise RuntimeError(
+            "DeBERTa-v3-small requires "
+            + ", ".join(missing)
+            + ". Install the ML dependencies with: "
+            "python -m pip install -r requirements-ml.txt"
+        )
+
+
+def synchronize_accelerator():
+    """Synchronise CUDA so elapsed time includes GPU execution, not just dispatch."""
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+
+
+def prepare_model(model_name, hf_device):
+    """Load models outside the timed inference window."""
+    ensure_model_dependencies(model_name)
+    if model_name == "roberta":
+        RobertaClient.classifier()
+    elif model_name in {"deberta", "electra"}:
+        HuggingFaceZeroShotClient.classifier(model_name, device=hf_device)
+
+
+def release_model(model_name):
+    """Avoid retaining multiple encoder checkpoints in 4 GB of GPU memory."""
+    if model_name in {"deberta", "electra"}:
+        HuggingFaceZeroShotClient.unload(model_name)
+        gc.collect()
+
+
+def benchmark_inference(infer, repetitions):
+    """Return the final prediction and mean wall-clock latency in milliseconds.
+
+    One invocation represents a dataset-level batch: all context fields or all
+    labelled activities are inferred together. Model loading is deliberately
+    excluded by ``prepare_model`` so results measure inference rather than
+    download or checkpoint deserialisation time.
+    """
+    if repetitions < 1:
+        raise ValueError("timing repetitions must be at least 1")
+
+    durations = []
+    result = None
+    for _ in range(repetitions):
+        synchronize_accelerator()
+        started = time.perf_counter()
+        result = infer()
+        synchronize_accelerator()
+        durations.append((time.perf_counter() - started) * 1000)
+
+    return result, sum(durations) / len(durations), durations
 
 
 def compute_metrics(y_true, y_pred, labels):
@@ -525,18 +690,24 @@ def compute_metrics(y_true, y_pred, labels):
     micro = precision_recall_fscore_support(
         y_true, y_pred, labels=labels, average="micro", zero_division=0
     )
+    f2_macro = fbeta_score(y_true, y_pred, beta=2.0, labels=labels, average="macro", zero_division=0)
+    f2_weighted = fbeta_score(y_true, y_pred, beta=2.0, labels=labels, average="weighted", zero_division=0)
+    f2_micro = fbeta_score(y_true, y_pred, beta=2.0, labels=labels, average="micro", zero_division=0)
 
     return {
         "accuracy": accuracy,
         "precision_macro": macro[0],
         "recall_macro": macro[1],
         "f1_macro": macro[2],
+        "f2_macro": f2_macro,
         "precision_micro": micro[0],
         "recall_micro": micro[1],
         "f1_micro": micro[2],
+        "f2_micro": f2_micro,
         "precision_weighted": weighted[0],
         "recall_weighted": weighted[1],
         "f1_weighted": weighted[2],
+        "f2_weighted": f2_weighted,
     }
 
 
@@ -566,13 +737,19 @@ def save_confusion_matrix(y_true, y_pred, labels, title, output_path):
 
 def save_metrics_barplot(metrics_rows, task, output_path):
     selected = [row for row in metrics_rows if row["task"] == task]
-    metrics = ["accuracy", "precision_macro", "recall_macro", "f1_macro"]
-    metric_labels = ["Accuracy", "Precision\nmacro", "Recall\nmacro", "F1-score\nmacro"]
+    metrics = ["accuracy", "precision_macro", "recall_macro", "f1_macro", "f2_macro"]
+    metric_labels = [
+        "Accuracy",
+        "Precision\nmacro",
+        "Recall\nmacro",
+        "F1-score\nmacro",
+        "F2-score\nmacro",
+    ]
     x = list(range(len(metrics)))
-    models = sorted({row["model"] for row in selected})
-    width = 0.35
+    models = [model for model in MODEL_ORDER if any(row["model"] == model for row in selected)]
+    width = min(0.18, 0.75 / max(len(models), 1))
 
-    fig, ax = plt.subplots(figsize=(8, 5))
+    fig, ax = plt.subplots(figsize=(10, 5.5))
 
     for index, model in enumerate(models):
         row = next(item for item in selected if item["model"] == model)
@@ -581,7 +758,7 @@ def save_metrics_barplot(metrics_rows, task, output_path):
             [value + offset for value in x],
             [row[metric] for metric in metrics],
             width=width,
-            label=model,
+            label=MODEL_DISPLAY_NAMES.get(model, model),
         )
         ax.bar_label(
             bars,
@@ -614,6 +791,52 @@ def save_metrics_barplot(metrics_rows, task, output_path):
     plt.close()
 
 
+def save_execution_time_barplot(metrics_rows, task, output_path):
+    selected = [
+        row for row in metrics_rows
+        if row["task"] == task and row.get("mean_execution_time_ms") is not None
+    ]
+    if not selected:
+        return
+
+    models = [model for model in MODEL_ORDER if any(row["model"] == model for row in selected)]
+    values = [
+        next(row["mean_execution_time_ms"] for row in selected if row["model"] == model)
+        for model in models
+    ]
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    model_colors = {
+        "phi3": "#7f8c8d",
+        "roberta": "#3498db",
+        "deberta": "#8e44ad",
+        "electra": "#16a085",
+    }
+    bars = ax.bar(
+        [MODEL_DISPLAY_NAMES.get(model, model) for model in models],
+        values,
+        color=[model_colors.get(model, "#34495e") for model in models],
+    )
+    ax.bar_label(
+        bars,
+        labels=[f"{value:.1f} ms" for value in values],
+        padding=3,
+        fontsize=11,
+        fontweight="bold",
+    )
+    title = "ActivityType inference time" if task == "activity_type" else "Context inference time"
+    ax.set_title(title, fontsize=18, fontweight="bold", pad=14)
+    ax.set_xlabel("Model", fontsize=15, fontweight="bold", labelpad=10)
+    ax.set_ylabel("Mean execution time (ms)", fontsize=15, fontweight="bold", labelpad=8)
+    ax.tick_params(axis="x", labelsize=12, rotation=15)
+    ax.tick_params(axis="y", labelsize=13)
+    ax.grid(axis="y", linestyle="--", linewidth=0.7, alpha=0.35)
+    ax.set_axisbelow(True)
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close()
+
+
 def write_csv(path, rows, fieldnames):
     with open(path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
@@ -621,19 +844,181 @@ def write_csv(path, rows, fieldnames):
         writer.writerows(rows)
 
 
+def load_csv_rows(path):
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def load_json(path):
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def load_valid_cache(output_dir, candidate_models):
+    """Load reusable complete results for models whose artefacts are intact.
+
+    A cached result is accepted only when it includes predictions, F2 metrics,
+    and timing data for both tasks. This prevents combining a newer benchmark
+    with partial outputs generated by a previous script version.
+    """
+    output_dir = Path(output_dir)
+    context_rows = load_csv_rows(output_dir / "context_predictions.csv")
+    activity_rows = load_csv_rows(output_dir / "activity_predictions.csv")
+    metrics_rows = load_csv_rows(output_dir / "metrics_summary.csv")
+    timing_rows = load_csv_rows(output_dir / "inference_timing.csv")
+    evaluation = load_json(output_dir / "evaluation_results.json")
+    cached_metadata = evaluation.get("models", {})
+
+    required_metric_fields = {
+        "accuracy",
+        "f1_macro",
+        "f2_macro",
+        "f1_weighted",
+        "f2_weighted",
+        "mean_execution_time_ms",
+    }
+    cached = {}
+
+    for model_name in candidate_models:
+        expected_signature = MODEL_CACHE_SIGNATURES[model_name]
+        actual_metadata = cached_metadata.get(model_name, {})
+        if any(actual_metadata.get(key) != value for key, value in expected_signature.items()):
+            continue
+
+        model_metrics = [row for row in metrics_rows if row.get("model") == model_name]
+        model_context = [row for row in context_rows if row.get("model") == model_name]
+        model_activity = [row for row in activity_rows if row.get("model") == model_name]
+        model_timing = [row for row in timing_rows if row.get("model") == model_name]
+
+        metric_tasks = {row.get("task") for row in model_metrics}
+        timing_tasks = {row.get("task") for row in model_timing}
+        metrics_complete = (
+            {"context", "activity_type"}.issubset(metric_tasks)
+            and all(
+                required_metric_fields.issubset(row)
+                and all(str(row.get(field, "")).strip() for field in required_metric_fields)
+                for row in model_metrics
+            )
+        )
+
+        if not (
+            model_context
+            and model_activity
+            and metrics_complete
+            and {"context", "activity_type"}.issubset(timing_tasks)
+        ):
+            continue
+
+        parsed_timing = []
+        try:
+            for row in model_timing:
+                parsed_timing.append({
+                    "dataset": row["dataset"],
+                    "model": model_name,
+                    "task": row["task"],
+                    "timing_repetitions": int(row.get("timing_repetitions", 0)),
+                    "mean_execution_time_ms": float(row["mean_execution_time_ms"]),
+                    "execution_times_ms": json.loads(row.get("execution_times_ms", "[]")),
+                })
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+            continue
+
+        cached[model_name] = {
+            "context_rows": model_context,
+            "activity_rows": model_activity,
+            "timing_records": parsed_timing,
+            "metrics_rows": model_metrics,
+        }
+
+    return cached
+
+
 def evaluate(args):
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     input_dir = resolve_input_dir(args.input_dir)
 
-    models = ["roberta"] if args.skip_phi3 else ["phi3", "roberta"]
-    dataset_records = {}
+    available_models = [
+        model for model in MODEL_ORDER
+        if not (args.skip_phi3 and model == "phi3")
+    ]
+    explicitly_selected = parse_model_selection(args) if args.models else []
+    cached_results = load_valid_cache(output_dir, available_models)
+
+    if args.models:
+        # Explicit selection means ``--models deberta,electra`` refreshes only
+        # those models; compatible cached artefacts for the others are retained.
+        models_to_run = (
+            [model for model in explicitly_selected if model not in cached_results]
+            if args.only_missing
+            else explicitly_selected
+        )
+    else:
+        # The default is conservative reuse. --only-missing documents this
+        # behaviour explicitly for automation scripts and CI invocations.
+        models_to_run = [model for model in available_models if model not in cached_results]
+
+    cached_models_to_reuse = [
+        model for model in available_models
+        if model in cached_results and model not in models_to_run
+    ]
+    models = [
+        model for model in available_models
+        if model in models_to_run or model in cached_models_to_reuse
+    ]
+
+    previous_evaluation = {}
+    evaluation_path = output_dir / "evaluation_results.json"
+    if evaluation_path.exists():
+        try:
+            previous_evaluation = json.loads(evaluation_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            previous_evaluation = {}
+
+    dataset_records = dict(previous_evaluation.get("datasets", {})) if not models_to_run else {}
+    previous_model_metadata = previous_evaluation.get("models", {})
     errors = []
+    timing_records = [
+        record
+        for model in cached_models_to_reuse
+        for record in cached_results[model]["timing_records"]
+    ]
+    model_metadata = {
+        model: {
+            **(
+                previous_model_metadata.get(model, {})
+                if model in cached_models_to_reuse
+                else {}
+            ),
+            "display_name": MODEL_DISPLAY_NAMES[model],
+            "implementation": (
+                "ollama" if model == "phi3"
+                else "transformers_zero_shot" if model == "roberta"
+                else "transformers_zero_shot_nli"
+            ),
+            "cache_reused": model in cached_models_to_reuse,
+        }
+        for model in models
+    }
 
-    context_rows = []
-    activity_rows = []
+    context_rows = [
+        row
+        for model in cached_models_to_reuse
+        for row in cached_results[model]["context_rows"]
+    ]
+    activity_rows = [
+        row
+        for model in cached_models_to_reuse
+        for row in cached_results[model]["activity_rows"]
+    ]
 
-    for dataset_name, dataset_config in DATASETS.items():
+    for dataset_name, dataset_config in (DATASETS.items() if models_to_run else []):
         dataset_path = resolve_dataset_path(input_dir, dataset_config)
         traces = load_traces(dataset_path, args.max_traces)
         profiles = build_activity_profiles(traces)
@@ -668,14 +1053,52 @@ def evaluate(args):
         )
         dataset_records[dataset_name]["missing_labeled_activities"] = missing_labels
 
-        for model_name in models:
-            context, error = safe_run(
-                lambda model_name=model_name: run_context_model(model_name, traces),
-                f"{model_name}:{dataset_name}:context",
+        for model_name in models_to_run:
+            _, preparation_error = safe_run(
+                lambda model_name=model_name: prepare_model(model_name, args.hf_device),
+                f"{model_name}:{dataset_name}:model_preparation",
             )
 
-            if error:
-                errors.append(error)
+            if preparation_error:
+                errors.append(preparation_error)
+                context = None
+                context_time_ms = None
+                context_error = preparation_error
+            else:
+                if model_name in {"deberta", "electra"}:
+                    model_metadata[model_name].update({
+                        "checkpoint": HuggingFaceZeroShotClient.MODELS[model_name],
+                        "device": args.hf_device,
+                        "classification_head_status": "NLI_fine_tuned",
+                        "interpretation_note": (
+                            "Closed-vocabulary zero-shot inference using an NLI-fine-tuned "
+                            "checkpoint from the selected model family."
+                        ),
+                    })
+
+                context_benchmark, context_error = safe_run(
+                    lambda model_name=model_name: benchmark_inference(
+                        lambda: run_context_model(model_name, traces, args.hf_device),
+                        args.timing_repetitions,
+                    ),
+                    f"{model_name}:{dataset_name}:context",
+                )
+                if context_error:
+                    errors.append(context_error)
+                    context = None
+                    context_time_ms = None
+                else:
+                    context, context_time_ms, context_durations = context_benchmark
+                    timing_records.append({
+                        "dataset": dataset_name,
+                        "model": model_name,
+                        "task": "context",
+                        "timing_repetitions": args.timing_repetitions,
+                        "mean_execution_time_ms": context_time_ms,
+                        "execution_times_ms": context_durations,
+                    })
+
+            if context_error:
                 context_prediction = {field: "__ERROR__" for field in CONTEXT_FIELDS}
             else:
                 context_prediction = context_to_dict(context)
@@ -698,19 +1121,43 @@ def evaluate(args):
                     "expected_value": expected_value,
                     "acceptable_values": acceptable_context_values(expected_value),
                     "predicted_value": predicted_value,
+                    "mean_execution_time_ms": context_time_ms,
+                    "timing_repetitions": args.timing_repetitions,
                 })
 
-            activity_map, error = safe_run(
-                lambda model_name=model_name: run_activity_model(
-                    model_name,
-                    labeled_profiles,
-                    context_text,
-                ),
-                f"{model_name}:{dataset_name}:activity",
-            )
+            if preparation_error:
+                activity_map = {}
+                activity_time_ms = None
+                activity_error = preparation_error
+            else:
+                activity_benchmark, activity_error = safe_run(
+                    lambda model_name=model_name: benchmark_inference(
+                        lambda: run_activity_model(
+                            model_name,
+                            labeled_profiles,
+                            context_text,
+                            args.hf_device,
+                        ),
+                        args.timing_repetitions,
+                    ),
+                    f"{model_name}:{dataset_name}:activity",
+                )
+                if activity_error:
+                    errors.append(activity_error)
+                    activity_map = {}
+                    activity_time_ms = None
+                else:
+                    activity_map, activity_time_ms, activity_durations = activity_benchmark
+                    timing_records.append({
+                        "dataset": dataset_name,
+                        "model": model_name,
+                        "task": "activity_type",
+                        "timing_repetitions": args.timing_repetitions,
+                        "mean_execution_time_ms": activity_time_ms,
+                        "execution_times_ms": activity_durations,
+                    })
 
-            if error:
-                errors.append(error)
+            if activity_error:
                 activity_map = {}
 
             for activity_name in labeled_activity_names:
@@ -725,7 +1172,11 @@ def evaluate(args):
                     "activity": activity_name,
                     "y_true": truth,
                     "y_pred": prediction,
+                    "mean_execution_time_ms": activity_time_ms,
+                    "timing_repetitions": args.timing_repetitions,
                 })
+
+            release_model(model_name)
 
     write_csv(
         output_dir / "context_predictions.csv",
@@ -739,12 +1190,41 @@ def evaluate(args):
             "expected_value",
             "acceptable_values",
             "predicted_value",
+            "mean_execution_time_ms",
+            "timing_repetitions",
         ],
     )
     write_csv(
         output_dir / "activity_predictions.csv",
         activity_rows,
-        ["dataset", "model", "activity", "y_true", "y_pred"],
+        [
+            "dataset",
+            "model",
+            "activity",
+            "y_true",
+            "y_pred",
+            "mean_execution_time_ms",
+            "timing_repetitions",
+        ],
+    )
+
+    write_csv(
+        output_dir / "inference_timing.csv",
+        [
+            {
+                **record,
+                "execution_times_ms": json.dumps(record["execution_times_ms"]),
+            }
+            for record in timing_records
+        ],
+        [
+            "dataset",
+            "model",
+            "task",
+            "timing_repetitions",
+            "mean_execution_time_ms",
+            "execution_times_ms",
+        ],
     )
 
     metric_rows = []
@@ -766,10 +1246,20 @@ def evaluate(args):
             metric_labels = sorted(set(y_true) | set(y_pred))
 
             metrics = compute_metrics(y_true, y_pred, metric_labels)
+            task_timings = [
+                record["mean_execution_time_ms"]
+                for record in timing_records
+                if record["task"] == task and record["model"] == model_name
+            ]
             metric_rows.append({
                 "task": task,
                 "model": model_name,
                 **metrics,
+                "mean_execution_time_ms": (
+                    sum(task_timings) / len(task_timings) if task_timings else None
+                ),
+                "timing_repetitions": args.timing_repetitions,
+                "timed_dataset_batches": len(task_timings),
             })
 
             reports[f"{task}_{model_name}"] = classification_report(
@@ -809,12 +1299,18 @@ def evaluate(args):
             "precision_macro",
             "recall_macro",
             "f1_macro",
+            "f2_macro",
             "precision_micro",
             "recall_micro",
             "f1_micro",
+            "f2_micro",
             "precision_weighted",
             "recall_weighted",
             "f1_weighted",
+            "f2_weighted",
+            "mean_execution_time_ms",
+            "timing_repetitions",
+            "timed_dataset_batches",
         ],
     )
 
@@ -824,11 +1320,23 @@ def evaluate(args):
             task,
             output_dir / f"{task}_metrics_comparison.png",
         )
+        save_execution_time_barplot(
+            metric_rows,
+            task,
+            output_dir / f"{task}_execution_time_comparison.png",
+        )
 
     payload = {
         "datasets": dataset_records,
         "input_dir": str(input_dir),
         "metrics": metric_rows,
+        "timing": timing_records,
+        "models": model_metadata,
+        "timing_repetitions": args.timing_repetitions,
+        "cache": {
+            "reused_models": cached_models_to_reuse,
+            "evaluated_models": models_to_run,
+        },
         "classification_reports": reports,
         "errors": errors,
     }
@@ -844,6 +1352,8 @@ def evaluate(args):
 
     print(f"Evaluation completed. Results written to: {output_dir}")
     print(f"Executive PDF report written to: {pdf_path}")
+    if cached_models_to_reuse:
+        print("Reused cached results for: " + ", ".join(cached_models_to_reuse))
     if errors:
         print(f"Completed with {len(errors)} model execution error(s). See evaluation_results.json.")
 

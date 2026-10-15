@@ -1,0 +1,835 @@
+{
+  "datasets": {
+    "sepsis": {
+      "path": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\data\\input\\Sepsis Cases - Event Log.xes.gz",
+      "trace_count": 250,
+      "activity_count": 16,
+      "missing_labeled_activities": []
+    },
+    "bpi2017": {
+      "path": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\data\\input\\BPI Challenge 2017.xes.gz",
+      "trace_count": 250,
+      "activity_count": 23,
+      "missing_labeled_activities": []
+    }
+  },
+  "input_dir": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\data\\input",
+  "metrics": [
+    {
+      "task": "context",
+      "model": "phi3",
+      "accuracy": 0.7272727272727273,
+      "precision_macro": 0.3333333333333333,
+      "recall_macro": 0.24242424242424243,
+      "f1_macro": 0.2807017543859649,
+      "f2_macro": 0.25641025641025644,
+      "precision_micro": 0.7272727272727273,
+      "recall_micro": 0.7272727272727273,
+      "f1_micro": 0.7272727272727273,
+      "f2_micro": 0.7272727272727273,
+      "precision_weighted": 1.0,
+      "recall_weighted": 0.7272727272727273,
+      "f1_weighted": 0.8421052631578948,
+      "f2_weighted": 0.7692307692307693,
+      "mean_execution_time_ms": 13846.790035022423,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    },
+    {
+      "task": "context",
+      "model": "roberta",
+      "accuracy": 0.9090909090909091,
+      "precision_macro": 0.5,
+      "recall_macro": 0.45454545454545453,
+      "f1_macro": 0.47619047619047616,
+      "f2_macro": 0.46296296296296297,
+      "precision_micro": 0.9090909090909091,
+      "recall_micro": 0.9090909090909091,
+      "f1_micro": 0.9090909090909091,
+      "f2_micro": 0.9090909090909091,
+      "precision_weighted": 1.0,
+      "recall_weighted": 0.9090909090909091,
+      "f1_weighted": 0.9523809523809524,
+      "f2_weighted": 0.9259259259259259,
+      "mean_execution_time_ms": 7200.710230006371,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    },
+    {
+      "task": "context",
+      "model": "deberta",
+      "accuracy": 0.9090909090909091,
+      "precision_macro": 0.5,
+      "recall_macro": 0.45454545454545453,
+      "f1_macro": 0.47619047619047616,
+      "f2_macro": 0.46296296296296297,
+      "precision_micro": 0.9090909090909091,
+      "recall_micro": 0.9090909090909091,
+      "f1_micro": 0.9090909090909091,
+      "f2_micro": 0.9090909090909091,
+      "precision_weighted": 1.0,
+      "recall_weighted": 0.9090909090909091,
+      "f1_weighted": 0.9523809523809524,
+      "f2_weighted": 0.9259259259259259,
+      "mean_execution_time_ms": 1561.2118749995716,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    },
+    {
+      "task": "context",
+      "model": "electra",
+      "accuracy": 0.8181818181818182,
+      "precision_macro": 0.3333333333333333,
+      "recall_macro": 0.27272727272727276,
+      "f1_macro": 0.3,
+      "f2_macro": 0.2830188679245283,
+      "precision_micro": 0.8181818181818182,
+      "recall_micro": 0.8181818181818182,
+      "f1_micro": 0.8181818181818182,
+      "f2_micro": 0.8181818181818182,
+      "precision_weighted": 1.0,
+      "recall_weighted": 0.8181818181818182,
+      "f1_weighted": 0.9,
+      "f2_weighted": 0.8490566037735849,
+      "mean_execution_time_ms": 2720.0087199686095,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    },
+    {
+      "task": "activity_type",
+      "model": "phi3",
+      "accuracy": 0.5945945945945946,
+      "precision_macro": 0.509090909090909,
+      "recall_macro": 0.5333333333333333,
+      "f1_macro": 0.5011764705882353,
+      "f2_macro": 0.5142857142857142,
+      "precision_micro": 0.5945945945945946,
+      "recall_micro": 0.5945945945945946,
+      "f1_micro": 0.5945945945945946,
+      "f2_micro": 0.5945945945945946,
+      "precision_weighted": 0.4004914004914005,
+      "recall_weighted": 0.5945945945945946,
+      "f1_weighted": 0.4623211446740859,
+      "f2_weighted": 0.5289575289575289,
+      "mean_execution_time_ms": 24593.439665006008,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    },
+    {
+      "task": "activity_type",
+      "model": "roberta",
+      "accuracy": 0.8918918918918919,
+      "precision_macro": 0.75,
+      "recall_macro": 0.7662037037037037,
+      "f1_macro": 0.741711229946524,
+      "f2_macro": 0.7503215175628969,
+      "precision_micro": 0.8918918918918919,
+      "recall_micro": 0.8918918918918919,
+      "f1_micro": 0.8918918918918919,
+      "f2_micro": 0.8918918918918919,
+      "precision_weighted": 0.9594594594594594,
+      "recall_weighted": 0.8918918918918919,
+      "f1_weighted": 0.9151996916702798,
+      "f2_weighted": 0.8977172253034322,
+      "mean_execution_time_ms": 1689.7253150236793,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    },
+    {
+      "task": "activity_type",
+      "model": "deberta",
+      "accuracy": 0.8918918918918919,
+      "precision_macro": 0.82,
+      "recall_macro": 0.9194444444444445,
+      "f1_macro": 0.8400534759358289,
+      "f2_macro": 0.8768564093107705,
+      "precision_micro": 0.8918918918918919,
+      "recall_micro": 0.8918918918918919,
+      "f1_micro": 0.8918918918918919,
+      "f2_micro": 0.8918918918918919,
+      "precision_weighted": 0.9405405405405405,
+      "recall_weighted": 0.8918918918918919,
+      "f1_weighted": 0.9039384304090187,
+      "f2_weighted": 0.8926827790925155,
+      "mean_execution_time_ms": 568.7480500084348,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    },
+    {
+      "task": "activity_type",
+      "model": "electra",
+      "accuracy": 0.8918918918918919,
+      "precision_macro": 0.8977777777777778,
+      "recall_macro": 0.9194444444444445,
+      "f1_macro": 0.8962626262626262,
+      "f2_macro": 0.9061493386036996,
+      "precision_micro": 0.8918918918918919,
+      "recall_micro": 0.8918918918918919,
+      "f1_micro": 0.8918918918918919,
+      "f2_micro": 0.8918918918918919,
+      "precision_weighted": 0.9135135135135134,
+      "recall_weighted": 0.8918918918918919,
+      "f1_weighted": 0.8965192465192465,
+      "f2_weighted": 0.8918637782735146,
+      "mean_execution_time_ms": 942.7688799798489,
+      "timing_repetitions": 10,
+      "timed_dataset_batches": 2
+    }
+  ],
+  "timing": [
+    {
+      "dataset": "sepsis",
+      "model": "phi3",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 17502.07939001266,
+      "execution_times_ms": [
+        69353.65840001032,
+        11857.278099982068,
+        11646.321300184354,
+        11527.444900013506,
+        11493.536199908704,
+        11612.587200012058,
+        11437.395900022238,
+        11703.059900086373,
+        12096.297000069171,
+        12293.2149998378
+      ]
+    },
+    {
+      "dataset": "sepsis",
+      "model": "phi3",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 22513.916059979238,
+      "execution_times_ms": [
+        38209.27309989929,
+        22445.381599944085,
+        20704.398000147194,
+        20260.95369993709,
+        20192.851700121537,
+        20256.95879990235,
+        20238.95059991628,
+        21023.55679986067,
+        20756.558099994436,
+        21050.278200069442
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "phi3",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 10191.500680032186,
+      "execution_times_ms": [
+        11493.344499962404,
+        10099.613799946383,
+        10064.652100205421,
+        10046.140300109982,
+        10011.239500017837,
+        10168.050900101662,
+        10012.426599860191,
+        9920.624400023371,
+        9968.493000138551,
+        10130.42169995606
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "phi3",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 26672.96327003278,
+      "execution_times_ms": [
+        24963.828899897635,
+        26526.577100157738,
+        26886.644900077954,
+        27094.871800160035,
+        27203.380699967965,
+        26717.00909989886,
+        27233.273999998346,
+        27124.96570008807,
+        26470.62260005623,
+        26508.45790002495
+      ]
+    },
+    {
+      "dataset": "sepsis",
+      "model": "roberta",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 7481.604680023156,
+      "execution_times_ms": [
+        12549.173800041899,
+        7866.990699898452,
+        7966.861000051722,
+        7950.368500081822,
+        6361.437800107524,
+        6803.460400085896,
+        8090.798299992457,
+        5819.151500007138,
+        5522.691400023177,
+        5885.113399941474
+      ]
+    },
+    {
+      "dataset": "sepsis",
+      "model": "roberta",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 0.2130900276824832,
+      "execution_times_ms": [
+        0.3231000155210495,
+        0.21990016102790833,
+        0.20279991440474987,
+        0.20020012743771076,
+        0.19829999655485153,
+        0.1992001198232174,
+        0.19669998437166214,
+        0.19660010002553463,
+        0.19689998589456081,
+        0.197199871763587
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "roberta",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 6919.815779989585,
+      "execution_times_ms": [
+        10246.4622000698,
+        6701.680599944666,
+        6786.013999953866,
+        6413.330300012603,
+        6518.162399996072,
+        6552.64739994891,
+        6525.3131000790745,
+        6511.290299938992,
+        6499.942499911413,
+        6443.315000040457
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "roberta",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 3379.237540019676,
+      "execution_times_ms": [
+        3194.080000044778,
+        3054.2711999733,
+        2989.618099993095,
+        3312.4325000680983,
+        3252.9426000546664,
+        4359.277399955317,
+        3841.198400128633,
+        3368.256499990821,
+        3170.162199996412,
+        3250.1364999916404
+      ]
+    },
+    {
+      "dataset": "sepsis",
+      "model": "deberta",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 1741.614930005744,
+      "execution_times_ms": [
+        2432.2282997891307,
+        1610.6301001273096,
+        1589.8235999047756,
+        1648.4351998660713,
+        1626.5672999434173,
+        1660.0023000501096,
+        1643.321800045669,
+        1662.2149001341313,
+        1752.9496001079679,
+        1789.9762000888586
+      ]
+    },
+    {
+      "dataset": "sepsis",
+      "model": "deberta",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 0.19137996714562178,
+      "execution_times_ms": [
+        0.27110008522868156,
+        0.19269995391368866,
+        0.1829999964684248,
+        0.18129986710846424,
+        0.17889984883368015,
+        0.1913001760840416,
+        0.17889984883368015,
+        0.17829984426498413,
+        0.17779995687305927,
+        0.1805000938475132
+      ]
+    },
+    {
+      "dataset": "sepsis",
+      "model": "electra",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 3211.1459399573505,
+      "execution_times_ms": [
+        3447.5296000018716,
+        3280.633999966085,
+        3291.0481998696923,
+        3437.520799925551,
+        3152.8207999654114,
+        3032.2026000358164,
+        3106.4847998786718,
+        3114.3139000050724,
+        3126.4378000050783,
+        3122.466899920255
+      ]
+    },
+    {
+      "dataset": "sepsis",
+      "model": "electra",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 0.17593000084161758,
+      "execution_times_ms": [
+        0.23230002261698246,
+        0.17669983208179474,
+        0.16950001008808613,
+        0.1666999887675047,
+        0.16709999181330204,
+        0.16870000399649143,
+        0.16639987006783485,
+        0.16549997963011265,
+        0.1797000877559185,
+        0.16670022159814835
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "deberta",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 1380.808819993399,
+      "execution_times_ms": [
+        1946.6752000153065,
+        1440.0487001985312,
+        1353.125900030136,
+        1356.4273999072611,
+        1263.4791999589652,
+        1317.3674000427127,
+        1279.143599793315,
+        1303.8804000243545,
+        1259.6018998883665,
+        1288.3385000750422
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "deberta",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 1137.304720049724,
+      "execution_times_ms": [
+        1249.5623000431806,
+        1110.0027998909354,
+        1138.9103999827057,
+        1132.2502000257373,
+        1174.7781001031399,
+        1134.131400147453,
+        1112.461400218308,
+        1188.5222001001239,
+        1120.08440005593,
+        1012.3439999297261
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "electra",
+      "task": "context",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 2228.8714999798685,
+      "execution_times_ms": [
+        2134.4254000578076,
+        2082.0380998775363,
+        2068.248499883339,
+        2338.7813000008464,
+        2330.195900052786,
+        2282.6436997856945,
+        2298.5302000306547,
+        2283.337499946356,
+        2228.526500053704,
+        2241.9879001099616
+      ]
+    },
+    {
+      "dataset": "bpi2017",
+      "model": "electra",
+      "task": "activity_type",
+      "timing_repetitions": 10,
+      "mean_execution_time_ms": 1885.361829958856,
+      "execution_times_ms": [
+        1895.6975999753922,
+        1858.3163998555392,
+        1862.2114998288453,
+        1863.3121000602841,
+        1862.6977000385523,
+        1896.2951998692006,
+        1914.6211000625044,
+        1911.2388999201357,
+        1867.8605000022799,
+        1921.3672999758273
+      ]
+    }
+  ],
+  "models": {
+    "phi3": {
+      "display_name": "Phi-3",
+      "implementation": "ollama",
+      "cache_reused": true
+    },
+    "roberta": {
+      "display_name": "RoBERTa",
+      "implementation": "transformers_zero_shot",
+      "cache_reused": true
+    },
+    "deberta": {
+      "display_name": "DeBERTa-v3-small",
+      "implementation": "transformers_zero_shot_nli",
+      "cache_reused": false,
+      "checkpoint": "mrm8488/deberta-v3-small-finetuned-mnli",
+      "device": "auto",
+      "classification_head_status": "NLI_fine_tuned",
+      "interpretation_note": "Closed-vocabulary zero-shot inference using an NLI-fine-tuned checkpoint from the selected model family."
+    },
+    "electra": {
+      "display_name": "ELECTRA-small",
+      "implementation": "transformers_zero_shot_nli",
+      "cache_reused": false,
+      "checkpoint": "pszemraj/electra-small-discriminator-zeroshot-v1.1",
+      "device": "auto",
+      "classification_head_status": "NLI_fine_tuned",
+      "interpretation_note": "Closed-vocabulary zero-shot inference using an NLI-fine-tuned checkpoint from the selected model family."
+    }
+  },
+  "timing_repetitions": 10,
+  "cache": {
+    "reused_models": [
+      "phi3",
+      "roberta"
+    ],
+    "evaluated_models": [
+      "deberta",
+      "electra"
+    ]
+  },
+  "classification_reports": {
+    "context_phi3": {
+      "0_COMPLIANT": {
+        "precision": 1.0,
+        "recall": 0.7272727272727273,
+        "f1-score": 0.8421052631578947,
+        "support": 22.0
+      },
+      "1_VIOLATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "2_WARNING": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.7272727272727273,
+      "macro avg": {
+        "precision": 0.3333333333333333,
+        "recall": 0.24242424242424243,
+        "f1-score": 0.2807017543859649,
+        "support": 22.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 0.7272727272727273,
+        "f1-score": 0.8421052631578948,
+        "support": 22.0
+      }
+    },
+    "context_roberta": {
+      "0_COMPLIANT": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809523,
+        "support": 22.0
+      },
+      "1_VIOLATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.9090909090909091,
+      "macro avg": {
+        "precision": 0.5,
+        "recall": 0.45454545454545453,
+        "f1-score": 0.47619047619047616,
+        "support": 22.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809524,
+        "support": 22.0
+      }
+    },
+    "context_deberta": {
+      "0_COMPLIANT": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809523,
+        "support": 22.0
+      },
+      "1_VIOLATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.9090909090909091,
+      "macro avg": {
+        "precision": 0.5,
+        "recall": 0.45454545454545453,
+        "f1-score": 0.47619047619047616,
+        "support": 22.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809524,
+        "support": 22.0
+      }
+    },
+    "context_electra": {
+      "0_COMPLIANT": {
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.9,
+        "support": 22.0
+      },
+      "1_VIOLATION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "2_WARNING": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.8181818181818182,
+      "macro avg": {
+        "precision": 0.3333333333333333,
+        "recall": 0.27272727272727276,
+        "f1-score": 0.3,
+        "support": 22.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.9,
+        "support": 22.0
+      }
+    },
+    "activity_type_phi3": {
+      "AUTOMATED_DECISION": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 6.0
+      },
+      "DATA_COLLECTION": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 3.0
+      },
+      "DATA_PROCESSING": {
+        "precision": 0.5454545454545454,
+        "recall": 1.0,
+        "f1-score": 0.7058823529411765,
+        "support": 18.0
+      },
+      "DATA_TRANSFER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "STORAGE_MANAGEMENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 8.0
+      },
+      "accuracy": 0.5945945945945946,
+      "macro avg": {
+        "precision": 0.509090909090909,
+        "recall": 0.5333333333333333,
+        "f1-score": 0.5011764705882353,
+        "support": 37.0
+      },
+      "weighted avg": {
+        "precision": 0.4004914004914005,
+        "recall": 0.5945945945945946,
+        "f1-score": 0.4623211446740859,
+        "support": 37.0
+      }
+    },
+    "activity_type_roberta": {
+      "AUTOMATED_DECISION": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "DATA_ACCESS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "DATA_COLLECTION": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 3.0
+      },
+      "DATA_PROCESSING": {
+        "precision": 1.0,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.9411764705882353,
+        "support": 18.0
+      },
+      "DATA_TRANSFER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "STORAGE_MANAGEMENT": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1-score": 0.9333333333333333,
+        "support": 8.0
+      },
+      "accuracy": 0.8918918918918919,
+      "macro avg": {
+        "precision": 0.75,
+        "recall": 0.7662037037037037,
+        "f1-score": 0.741711229946524,
+        "support": 37.0
+      },
+      "weighted avg": {
+        "precision": 0.9594594594594594,
+        "recall": 0.8918918918918919,
+        "f1-score": 0.9151996916702798,
+        "support": 37.0
+      }
+    },
+    "activity_type_deberta": {
+      "AUTOMATED_DECISION": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "DATA_COLLECTION": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 3.0
+      },
+      "DATA_PROCESSING": {
+        "precision": 1.0,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.9411764705882353,
+        "support": 18.0
+      },
+      "DATA_TRANSFER": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "STORAGE_MANAGEMENT": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1-score": 0.9333333333333333,
+        "support": 8.0
+      },
+      "accuracy": 0.8918918918918919,
+      "macro avg": {
+        "precision": 0.82,
+        "recall": 0.9194444444444445,
+        "f1-score": 0.8400534759358289,
+        "support": 37.0
+      },
+      "weighted avg": {
+        "precision": 0.9405405405405405,
+        "recall": 0.8918918918918919,
+        "f1-score": 0.9039384304090187,
+        "support": 37.0
+      }
+    },
+    "activity_type_electra": {
+      "AUTOMATED_DECISION": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.9090909090909091,
+        "support": 6.0
+      },
+      "DATA_COLLECTION": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 3.0
+      },
+      "DATA_PROCESSING": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8888888888888888,
+        "support": 18.0
+      },
+      "DATA_TRANSFER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "STORAGE_MANAGEMENT": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1-score": 0.9333333333333333,
+        "support": 8.0
+      },
+      "accuracy": 0.8918918918918919,
+      "macro avg": {
+        "precision": 0.8977777777777778,
+        "recall": 0.9194444444444445,
+        "f1-score": 0.8962626262626262,
+        "support": 37.0
+      },
+      "weighted avg": {
+        "precision": 0.9135135135135134,
+        "recall": 0.8918918918918919,
+        "f1-score": 0.8965192465192465,
+        "support": 37.0
+      }
+    }
+  },
+  "errors": []
+}

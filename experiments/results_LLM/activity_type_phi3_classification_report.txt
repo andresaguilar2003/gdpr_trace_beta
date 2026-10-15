@@ -1,0 +1,11 @@
+                    precision    recall  f1-score   support
+
+AUTOMATED_DECISION       0.00      0.00      0.00         6
+   DATA_COLLECTION       1.00      0.67      0.80         3
+   DATA_PROCESSING       0.55      1.00      0.71        18
+     DATA_TRANSFER       1.00      1.00      1.00         2
+STORAGE_MANAGEMENT       0.00      0.00      0.00         8
+
+          accuracy                           0.59        37
+         macro avg       0.51      0.53      0.50        37
+      weighted avg       0.40      0.59      0.46        37
