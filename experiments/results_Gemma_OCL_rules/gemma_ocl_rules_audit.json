@@ -1,0 +1,1895 @@
+{
+  "execution_date": "2026-11-16T12:09:43",
+  "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+  "official_mapping": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\specifications\\activity_gdpr_mapping.py",
+  "gemma_execution": {
+    "engine": "gemma",
+    "backend": "ollama",
+    "model": "gemma3:4b",
+    "latency_seconds": 364.137,
+    "rule_findings": [
+      {
+        "name": "CASE_START_VERIFY_LEGAL_BASIS",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_COLLECTION_NOTICE",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_COLLECTION_CONSENT_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "Consent required for data collection",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_ACCESS_DATA_COPY",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": [
+          "USER_RIGHT_ACCESS_DATA_COPY"
+        ]
+      },
+      {
+        "name": "USER_RIGHT_RECTIFICATION_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "No changes detected",
+        "merge_group": "None",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_ERASURE_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "Rule is correctly defined.",
+        "merge_group": "optional group",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_RESTRICTION_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "Rule is correctly defined.",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_PORTABILITY_FORMAT",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_PORTABILITY_TRANSMISSION",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_AUTOMATED_DECISION_CONTEST",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": [
+          "AUTOMATED_DECISION",
+          "USER_RIGHT_REQUEST",
+          "contest_automated_decision"
+        ]
+      },
+      {
+        "name": "USER_RIGHT_INFORMATION_TRANSPARENCY",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_PROCESSING_MINIMISATION",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_ACCESS_CONTROL_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "CASE_END_RETENTION_VERIFY",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "CASE_END_ERASURE",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": [
+          "CASE_END_ERASURE"
+        ]
+      },
+      {
+        "name": "DATA_COLLECTION_CONSENT_FORBIDDEN",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": [
+          "DATA_COLLECTION_CONSENT_FORBIDDEN"
+        ]
+      },
+      {
+        "name": "DATA_PROCESSING_ENCRYPTION_FORBIDDEN",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_ACCESS_CONTROL_FORBIDDEN",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_TRANSFER_THIRD_PARTY_FORBIDDEN",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_TRANSFER_INTERNATIONAL_FORBIDDEN",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": [
+          "DATA_TRANSFER_INTERNATIONAL_FORBIDDEN"
+        ]
+      },
+      {
+        "name": "CASE_START_VERIFY_LEGAL_BASIS_DUPLICATED",
+        "status": "FUSIONADA",
+        "finding": "Duplicated rule",
+        "merge_group": "CASE_START",
+        "origin_rules": [
+          "verify_legal_basis"
+        ]
+      },
+      {
+        "name": "DATA_COLLECTION_LEGAL_BASIS_FLOW",
+        "status": "CORRECTA",
+        "finding": "Rule is correct",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_COLLECTION_PURPOSE_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "Purpose required for data collection",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_PROCESSING_ENCRYPTION_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "Encryption required for data processing",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_PROCESSING_LOG_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "Log processing activity for data access and processing events.",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_ACCESS_CONTROL_DUPLICATED",
+        "status": "CORRECTA",
+        "finding": "Duplicate access control check",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_TRANSFER_THIRD_PARTY_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_TRANSFER_INTERNATIONAL_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "AUTOMATED_DECISION_DISCLOSURE_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "Rule is correct",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_REQUEST_RESPONSE_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "No finding",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_IDENTITY_VERIFICATION",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_ACCESS_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_PORTABILITY_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_OBJECTION_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_INFORMATION_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "Existing rule",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_DELETION_RETENTION_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "DATA_DELETION_ERASE_REQUIRED",
+        "status": "CORRECTA",
+        "finding": "No changes",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_OBJECTION_HALT",
+        "status": "CORRECTA",
+        "finding": "Rule is correct",
+        "merge_group": "User Rights",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_OBJECTION_GROUNDS_VERIFICATION",
+        "status": "CORRECTA",
+        "finding": "Rule is correct",
+        "merge_group": "User Rights",
+        "origin_rules": [
+          "USER_RIGHT_OBJECTION_GROUNDS_VERIFICATION"
+        ]
+      },
+      {
+        "name": "CASE_END_MISSING_RETENTION_CONTEXT",
+        "status": "CORRECTA",
+        "finding": "Missing retention context for CASE_END event",
+        "merge_group": "",
+        "origin_rules": []
+      },
+      {
+        "name": "USER_RIGHT_AUTOMATED_DECISION_REVIEW_COMPLIANCE",
+        "status": "CORRECTA",
+        "finding": "Rule is correct",
+        "merge_group": "null",
+        "origin_rules": [
+          "USER_RIGHT_AUTOMATED_DECISION_REVIEW_COMPLIANCE"
+        ]
+      }
+    ],
+    "suggested_rules": [
+      {
+        "name": "NEW_RULE",
+        "activity_type": "access_control_check",
+        "control_event": "verify_legal_basis",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "privacy_notice_disclosed",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "respond_user_right",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "USER_RIGHT_PORTABILITY_TRANSMISSION",
+        "activity_type": "respond_user_right",
+        "control_event": "USER_RIGHT_REQUEST",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "minimisation_check",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "retention_period_verify",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "CASE_END_ERASURE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "confirm_data_erasure",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "DATA_ACCESS_CONTROL_FORBIDDEN",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "access_control_check",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "check_consent",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "automated_logic_disclosure",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "USER_RIGHT_REQUEST_RESPONSE_REQUIRED",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "respond_user_right",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "respond_user_right",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "contest_automated_decision",
+        "reason": "coverage gap"
+      },
+      {
+        "name": "NEW_RULE",
+        "activity_type": "OFFICIAL_ACTIVITY_TYPE",
+        "control_event": "erase_data",
+        "reason": "coverage gap"
+      }
+    ],
+    "errors": [],
+    "summary": "Gemma audit resumed: retained 41 previous decisions and queried 0 unresolved rules.",
+    "targeted_refinements": [
+      {
+        "name": "DATA_COLLECTION_CONSENT_REQUIRED",
+        "status": "MODIFICADA",
+        "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+        "optimized_ocl": "context Trace\ninv DATA_COLLECTION_CONSENT_REQUIRED:\n  self.context.legalBasis = 'consent' implies\n  self.events->select(e | e.activityType = ActivityType::DATA_COLLECTION)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'check_consent' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))",
+        "decision_source": "deterministic_gate"
+      },
+      {
+        "name": "USER_RIGHT_RESTRICTION_COMPLIANCE",
+        "status": "MODIFICADA",
+        "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+        "optimized_ocl": "context Trace\ninv USER_RIGHT_RESTRICTION_COMPLIANCE:\n  self.events->select(e | e.activityType = ActivityType::USER_RIGHT_REQUEST and\n    e.userRightType = UserRightType::RESTRICTION)->forAll(e |\n      self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n        g.oclAsType(GDPREvent).name = 'verify_request_identity' and g.order < e.order) and\n      self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n        g.oclAsType(GDPREvent).name = 'mark_data_as_restricted' and g.order > e.order) and\n      self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n        g.oclAsType(GDPREvent).name = 'respond_user_right' and g.order > e.order))",
+        "decision_source": "deterministic_gate"
+      },
+      {
+        "name": "DATA_PROCESSING_MINIMISATION",
+        "status": "MODIFICADA",
+        "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+        "optimized_ocl": "context Trace\ninv DATA_PROCESSING_MINIMISATION:\n  self.events->select(e | e.activityType = ActivityType::DATA_PROCESSING)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'minimisation_check' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))",
+        "decision_source": "deterministic_gate"
+      },
+      {
+        "name": "DATA_ACCESS_CONTROL_REQUIRED",
+        "status": "MODIFICADA",
+        "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+        "optimized_ocl": "context Trace\ninv DATA_ACCESS_CONTROL_REQUIRED:\n  Set{DataCategory::HEALTH, DataCategory::SPECIAL}->includes(self.context.dataCategory) implies\n  self.events->select(e | e.activityType = ActivityType::DATA_ACCESS)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'access_control_check' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))",
+        "decision_source": "deterministic_gate"
+      },
+      {
+        "name": "DATA_DELETION_RETENTION_REQUIRED",
+        "status": "FUSIONADA",
+        "finding": "Deterministic duplicate gate: the extracted preliminary OCL bodies are identical and are represented by one merged invariant. Gemma returned a conservative non-proposal.",
+        "merge_group": "MERGED_DATA_DELETION_ERASURE",
+        "origin_rules": [
+          "DATA_DELETION_RETENTION_REQUIRED",
+          "DATA_DELETION_ERASE_REQUIRED"
+        ],
+        "optimized_ocl": "context Trace\ninv MERGED_DATA_DELETION_ERASURE:\n  self.events->select(e | e.activityType = ActivityType::DATA_DELETION)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'erase_data' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))",
+        "decision_source": "deterministic_gate"
+      },
+      {
+        "name": "DATA_DELETION_ERASE_REQUIRED",
+        "status": "FUSIONADA",
+        "finding": "Deterministic duplicate gate: the extracted preliminary OCL bodies are identical and are represented by one merged invariant. Gemma returned a conservative non-proposal.",
+        "merge_group": "MERGED_DATA_DELETION_ERASURE",
+        "origin_rules": [
+          "DATA_DELETION_RETENTION_REQUIRED",
+          "DATA_DELETION_ERASE_REQUIRED"
+        ],
+        "optimized_ocl": "context Trace\ninv MERGED_DATA_DELETION_ERASURE:\n  self.events->select(e | e.activityType = ActivityType::DATA_DELETION)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'erase_data' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))",
+        "decision_source": "deterministic_gate"
+      }
+    ]
+  },
+  "metrics": {
+    "initial_rules": 41,
+    "optimized_rules": 44,
+    "consolidated_rules_before_suggestions": 40,
+    "suggested_rules": 4,
+    "merge_groups": 1,
+    "fusion_reduction": 1,
+    "compression_ratio": -0.0732,
+    "status_distribution": {
+      "CORRECTA": 35,
+      "MODIFICADA": 4,
+      "FUSIONADA": 2
+    },
+    "average_complexity": 6.73,
+    "gemma_latency_seconds": 364.137,
+    "static_validation_rate": 100.0,
+    "raw_control_coverage_pct": 88.24,
+    "consolidated_control_coverage_pct": 91.18,
+    "candidate_control_coverage_pct": 100.0,
+    "coverage_preservation_proxy": true,
+    "gemma_findings_applied": 46,
+    "gemma_findings_rejected": 1,
+    "targeted_refinements_applied": 6
+  },
+  "validation": {
+    "official_activity_types": [
+      "AUTOMATED_DECISION",
+      "CASE_END",
+      "CASE_START",
+      "DATA_ACCESS",
+      "DATA_COLLECTION",
+      "DATA_DELETION",
+      "DATA_PROCESSING",
+      "DATA_TRANSFER",
+      "OTHER",
+      "USER_RIGHT_REQUEST"
+    ],
+    "official_control_events": [
+      "access_control_check",
+      "automated_logic_disclosure",
+      "check_consent",
+      "check_third_party_agreement",
+      "confirm_data_erasure",
+      "contest_automated_decision",
+      "encryption_applied",
+      "erase_data",
+      "erase_primary_record",
+      "generate_interoperable_format",
+      "halt_processing_activities",
+      "log_processing_activity",
+      "mark_data_as_restricted",
+      "minimisation_check",
+      "notify_data_rectification_to_recipients",
+      "notify_third_party_deletion",
+      "privacy_notice_disclosed",
+      "propagate_erasure_to_replicas",
+      "propagate_rectification_to_replicas",
+      "provide_data_copy",
+      "provide_transparency_details",
+      "record_purpose",
+      "record_retention_period",
+      "respond_user_right",
+      "retention_period_verify",
+      "transmit_data_to_new_controller",
+      "update_primary_record",
+      "verify_compelling_legitimate_grounds",
+      "verify_erasure_completion",
+      "verify_international_safeguard",
+      "verify_legal_basis",
+      "verify_rectification_consistency",
+      "verify_request_identity",
+      "verify_restriction_lift_conditions"
+    ],
+    "raw_control_coverage": 88.24,
+    "consolidated_control_coverage": 91.18,
+    "missing_control_events": [
+      "record_purpose",
+      "record_retention_period",
+      "verify_restriction_lift_conditions"
+    ],
+    "candidate_control_coverage": 100.0,
+    "candidate_missing_control_events": [],
+    "coverage_preservation_proxy": true,
+    "static_validation_rate": 100.0,
+    "static_validation": [
+      {
+        "rule": "CASE_START_VERIFY_LEGAL_BASIS",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_COLLECTION_NOTICE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_COLLECTION_CONSENT_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_ACCESS_DATA_COPY",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_RECTIFICATION_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_ERASURE_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_RESTRICTION_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_PORTABILITY_FORMAT",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_PORTABILITY_TRANSMISSION",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_OBJECTION_HALT",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_OBJECTION_GROUNDS_VERIFICATION",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_AUTOMATED_DECISION_CONTEST",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_INFORMATION_TRANSPARENCY",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_PROCESSING_MINIMISATION",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_ACCESS_CONTROL_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "CASE_END_RETENTION_VERIFY",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "CASE_END_ERASURE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_COLLECTION_CONSENT_FORBIDDEN",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_PROCESSING_ENCRYPTION_FORBIDDEN",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_ACCESS_CONTROL_FORBIDDEN",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_TRANSFER_THIRD_PARTY_FORBIDDEN",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_TRANSFER_INTERNATIONAL_FORBIDDEN",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "CASE_START_VERIFY_LEGAL_BASIS_DUPLICATED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "CASE_END_MISSING_RETENTION_CONTEXT",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_COLLECTION_LEGAL_BASIS_FLOW",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_COLLECTION_PURPOSE_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_PROCESSING_ENCRYPTION_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_PROCESSING_LOG_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_ACCESS_CONTROL_DUPLICATED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_TRANSFER_THIRD_PARTY_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_TRANSFER_INTERNATIONAL_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "AUTOMATED_DECISION_DISCLOSURE_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_REQUEST_RESPONSE_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_IDENTITY_VERIFICATION",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_ACCESS_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_PORTABILITY_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_OBJECTION_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_AUTOMATED_DECISION_REVIEW_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "USER_RIGHT_INFORMATION_COMPLIANCE",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_DELETION_RETENTION_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      },
+      {
+        "rule": "DATA_DELETION_ERASE_REQUIRED",
+        "valid": true,
+        "reason": "ok"
+      }
+    ],
+    "verification_note": "The repository executes the deterministic Python validator rather than a generic OCL compiler. The reported rate is a static OCL-shape validation rate and coverage preservation is a control-event proxy; it is not a proof of semantic equivalence beh(Phi_raw, G) = beh(Phi_cons, G)."
+  },
+  "applied_findings": [
+    "CASE_START_VERIFY_LEGAL_BASIS",
+    "DATA_COLLECTION_NOTICE",
+    "DATA_COLLECTION_CONSENT_REQUIRED",
+    "USER_RIGHT_ACCESS_DATA_COPY",
+    "USER_RIGHT_RECTIFICATION_COMPLIANCE",
+    "USER_RIGHT_ERASURE_COMPLIANCE",
+    "USER_RIGHT_RESTRICTION_COMPLIANCE",
+    "USER_RIGHT_PORTABILITY_FORMAT",
+    "USER_RIGHT_PORTABILITY_TRANSMISSION",
+    "USER_RIGHT_AUTOMATED_DECISION_CONTEST",
+    "USER_RIGHT_INFORMATION_TRANSPARENCY",
+    "DATA_PROCESSING_MINIMISATION",
+    "DATA_ACCESS_CONTROL_REQUIRED",
+    "CASE_END_RETENTION_VERIFY",
+    "CASE_END_ERASURE",
+    "DATA_COLLECTION_CONSENT_FORBIDDEN",
+    "DATA_PROCESSING_ENCRYPTION_FORBIDDEN",
+    "DATA_ACCESS_CONTROL_FORBIDDEN",
+    "DATA_TRANSFER_THIRD_PARTY_FORBIDDEN",
+    "DATA_TRANSFER_INTERNATIONAL_FORBIDDEN",
+    "DATA_COLLECTION_LEGAL_BASIS_FLOW",
+    "DATA_COLLECTION_PURPOSE_REQUIRED",
+    "DATA_PROCESSING_ENCRYPTION_REQUIRED",
+    "DATA_PROCESSING_LOG_REQUIRED",
+    "DATA_ACCESS_CONTROL_DUPLICATED",
+    "DATA_TRANSFER_THIRD_PARTY_REQUIRED",
+    "DATA_TRANSFER_INTERNATIONAL_REQUIRED",
+    "AUTOMATED_DECISION_DISCLOSURE_REQUIRED",
+    "USER_RIGHT_REQUEST_RESPONSE_REQUIRED",
+    "USER_RIGHT_IDENTITY_VERIFICATION",
+    "USER_RIGHT_ACCESS_COMPLIANCE",
+    "USER_RIGHT_PORTABILITY_COMPLIANCE",
+    "USER_RIGHT_OBJECTION_COMPLIANCE",
+    "USER_RIGHT_INFORMATION_COMPLIANCE",
+    "DATA_DELETION_RETENTION_REQUIRED",
+    "DATA_DELETION_ERASE_REQUIRED",
+    "USER_RIGHT_OBJECTION_HALT",
+    "USER_RIGHT_OBJECTION_GROUNDS_VERIFICATION",
+    "CASE_END_MISSING_RETENTION_CONTEXT",
+    "USER_RIGHT_AUTOMATED_DECISION_REVIEW_COMPLIANCE",
+    "DATA_COLLECTION_CONSENT_REQUIRED",
+    "USER_RIGHT_RESTRICTION_COMPLIANCE",
+    "DATA_PROCESSING_MINIMISATION",
+    "DATA_ACCESS_CONTROL_REQUIRED",
+    "DATA_DELETION_RETENTION_REQUIRED",
+    "DATA_DELETION_ERASE_REQUIRED"
+  ],
+  "rejected_findings": [
+    {
+      "name": "CASE_START_VERIFY_LEGAL_BASIS_DUPLICATED",
+      "reason": "model classification has no machine-verifiable OCL transformation"
+    }
+  ],
+  "rules": [
+    {
+      "name": "CASE_START_VERIFY_LEGAL_BASIS",
+      "ocl": "context Trace\ninv CASE_START_VERIFY_LEGAL_BASIS:\nfor all e in events where e.type = CASE_START:\nexists g in events such that\ng.name = verify_legal_basis AND\ng.position = AFTER AND\ng.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "CASE_START",
+        "verify_legal_basis"
+      ],
+      "context_terms": [
+        "legal_basis"
+      ],
+      "temporal_terms": [
+        "AFTER",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.75,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "CASE_START_VERIFY_LEGAL_BASIS"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_COLLECTION_NOTICE",
+      "ocl": "context Trace\ninv DATA_COLLECTION_NOTICE:\nfor all e where e.type = DATA_COLLECTION:\nexists g where\ng.name = privacy_notice_disclosed AND\ng.position = AFTER AND\ng.order >= e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_COLLECTION",
+        "privacy_notice_disclosed"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "AFTER",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 1.2,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_COLLECTION_NOTICE"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_COLLECTION_CONSENT_REQUIRED",
+      "ocl": "context Trace\ninv DATA_COLLECTION_CONSENT_REQUIRED:\nif legal_basis = consent:\nexists g where\ng.name = check_consent AND\ng.position = BEFORE AND\ng.order  e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_COLLECTION",
+        "check_consent"
+      ],
+      "context_terms": [
+        "legal_basis"
+      ],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "order",
+        "position"
+      ],
+      "complexity": 6,
+      "coverage_score": 0.7,
+      "status": "MODIFICADA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_COLLECTION_CONSENT_REQUIRED"
+      ],
+      "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+      "optimized_ocl": "context Trace\ninv DATA_COLLECTION_CONSENT_REQUIRED:\n  self.context.legalBasis = 'consent' implies\n  self.events->select(e | e.activityType = ActivityType::DATA_COLLECTION)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'check_consent' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))"
+    },
+    {
+      "name": "USER_RIGHT_ACCESS_DATA_COPY",
+      "ocl": "context Trace\ninv USER_RIGHT_ACCESS_DATA_COPY:\nfor all e where e.type = USER_RIGHT_REQUEST and e.user_right_type = ACCESS:\nexists g where g.name = provide_data_copy AND g.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "provide_data_copy"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 7,
+      "coverage_score": 0.5909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_ACCESS_DATA_COPY"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_RECTIFICATION_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_RECTIFICATION_COMPLIANCE:\nfor all e where\ne.type = USER_RIGHT_REQUEST and\ne.user_right_type = RECTIFICATION:\nexists g1 where\ng1.name = update_primary_record and\ng1.order > e.order\nand exists g2 where\ng2.name = propagate_rectification_to_replicas and\ng2.order > e.order\nand exists g3 where\ng3.name = notify_data_rectification_to_recipients and\ng3.order > e.order\nand exists g4 where\ng4.name = verify_rectification_consistency and\ng4.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "notify_data_rectification_to_recipients",
+        "propagate_rectification_to_replicas",
+        "update_primary_record",
+        "verify_rectification_consistency"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 10,
+      "coverage_score": 4.0909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_RECTIFICATION_COMPLIANCE"
+      ],
+      "finding": "No changes detected",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_ERASURE_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_ERASURE_COMPLIANCE:\nfor all e where\ne.type = USER_RIGHT_REQUEST and\ne.user_right_type = ERASURE:\nexists g1 where\ng1.name = erase_primary_record and\ng1.order > e.order\nand exists g2 where\ng2.name = propagate_erasure_to_replicas and\ng2.order > e.order\nand exists g3 where\ng3.name = notify_third_party_deletion and\ng3.order > e.order\nand exists g4 where\ng4.name = verify_erasure_completion and\ng4.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "erase_primary_record",
+        "notify_third_party_deletion",
+        "propagate_erasure_to_replicas",
+        "verify_erasure_completion"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 10,
+      "coverage_score": 4.0909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_ERASURE_COMPLIANCE"
+      ],
+      "finding": "Rule is correctly defined.",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_RESTRICTION_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_RESTRICTION_COMPLIANCE:\nfor all e where\ne.type = USER_RIGHT_REQUEST and\ne.user_right_type = RESTRICTION:\nexists g0 where\ng0.name = verify_request_identity and\ng0.order  e.order\nand exists g3 where\ng3.name = respond_user_right and\ng3.order > g2.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "respond_user_right",
+        "verify_request_identity"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 10,
+      "coverage_score": 1.4242,
+      "status": "MODIFICADA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_RESTRICTION_COMPLIANCE"
+      ],
+      "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+      "optimized_ocl": "context Trace\ninv USER_RIGHT_RESTRICTION_COMPLIANCE:\n  self.events->select(e | e.activityType = ActivityType::USER_RIGHT_REQUEST and\n    e.userRightType = UserRightType::RESTRICTION)->forAll(e |\n      self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n        g.oclAsType(GDPREvent).name = 'verify_request_identity' and g.order < e.order) and\n      self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n        g.oclAsType(GDPREvent).name = 'mark_data_as_restricted' and g.order > e.order) and\n      self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n        g.oclAsType(GDPREvent).name = 'respond_user_right' and g.order > e.order))"
+    },
+    {
+      "name": "USER_RIGHT_PORTABILITY_FORMAT",
+      "ocl": "context Trace\ninv USER_RIGHT_PORTABILITY_FORMAT:\nfor all e where e.type = USER_RIGHT_REQUEST and e.user_right_type =\nPORTABILITY:\nexists g where g.name = generate_interoperable_format AND g.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "generate_interoperable_format"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 7,
+      "coverage_score": 0.5909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_PORTABILITY_FORMAT"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_PORTABILITY_TRANSMISSION",
+      "ocl": "context Trace\ninv USER_RIGHT_PORTABILITY_TRANSMISSION:\nfor all e where e.type = USER_RIGHT_REQUEST and e.user_right_type =\nPORTABILITY:\nexists g where g.name = transmit_data_to_new_controller AND g.order >\ne.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+      "events": [
+        "USER_RIGHT_REQUEST"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 7,
+      "coverage_score": 0.0909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_PORTABILITY_TRANSMISSION"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_OBJECTION_HALT",
+      "ocl": "context Trace\ninv USER_RIGHT_OBJECTION_HALT:\nfor all e where e.type = USER_RIGHT_REQUEST and e.user_right_type = OBJECTION:\nexists g where g.name = halt_processing_activities AND g.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "halt_processing_activities"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 7,
+      "coverage_score": 0.5909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_OBJECTION_HALT"
+      ],
+      "finding": "Rule is correct",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_OBJECTION_GROUNDS_VERIFICATION",
+      "ocl": "context Trace\ninv USER_RIGHT_OBJECTION_GROUNDS_VERIFICATION:\nfor all e where e.type = USER_RIGHT_REQUEST and e.user_right_type = OBJECTION:\nexists g where g.name = verify_compelling_legitimate_grounds AND g.position\n= BEFORE",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "verify_compelling_legitimate_grounds"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 1.0909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_OBJECTION_GROUNDS_VERIFICATION"
+      ],
+      "finding": "Rule is correct",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_AUTOMATED_DECISION_CONTEST",
+      "ocl": "context Trace\ninv USER_RIGHT_AUTOMATED_DECISION_CONTEST:\nfor all e where e.type = USER_RIGHT_REQUEST and e.user_right_type =\nAUTOMATED_DECISION_REVIEW:\nexists g where\ng.name = contest_automated_decision AND\ng.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+      "events": [
+        "AUTOMATED_DECISION",
+        "USER_RIGHT_REQUEST",
+        "contest_automated_decision"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "exists",
+        "for all",
+        "order"
+      ],
+      "complexity": 7,
+      "coverage_score": 0.7909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_AUTOMATED_DECISION_CONTEST"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_INFORMATION_TRANSPARENCY",
+      "ocl": "context Trace\ninv USER_RIGHT_INFORMATION_TRANSPARENCY:\nfor all e where e.type = USER_RIGHT_REQUEST and e.user_right_type =\nINFORMATION:\nexists g where\ng.name = provide_transparency_details AND\ng.position = AFTER AND\ng.order > e.order\nCapítulo IV — Responsable y encargado\ndel tratamiento\n(Artículos 24–43)",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "provide_transparency_details"
+      ],
+      "context_terms": [
+        "user_right_type"
+      ],
+      "temporal_terms": [
+        "AFTER",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 9,
+      "coverage_score": 0.5909,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_INFORMATION_TRANSPARENCY"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_PROCESSING_MINIMISATION",
+      "ocl": "context Trace\ninv DATA_PROCESSING_MINIMISATION:\nfor all e where e.type = DATA_PROCESSING:\nexists g where\ng.name = minimisation_check AND\ng.position = BEFORE AND\ng.order  e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_PROCESSING",
+        "minimisation_check"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 7,
+      "coverage_score": 1.25,
+      "status": "MODIFICADA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_PROCESSING_MINIMISATION"
+      ],
+      "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+      "optimized_ocl": "context Trace\ninv DATA_PROCESSING_MINIMISATION:\n  self.events->select(e | e.activityType = ActivityType::DATA_PROCESSING)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'minimisation_check' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))"
+    },
+    {
+      "name": "DATA_ACCESS_CONTROL_REQUIRED",
+      "ocl": "context Trace\ninv DATA_ACCESS_CONTROL_REQUIRED:\nif data_category in {HEALTH, SPECIAL}:\nexists g where\ng.name = access_control_check AND\ng.position = BEFORE AND\ng.order  e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_ACCESS",
+        "access_control_check"
+      ],
+      "context_terms": [
+        "data_category"
+      ],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "order",
+        "position"
+      ],
+      "complexity": 6,
+      "coverage_score": 0.5833,
+      "status": "MODIFICADA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_ACCESS_CONTROL_REQUIRED"
+      ],
+      "finding": "Deterministic static gate: missing relational operator. Gemma returned a conservative non-proposal; the mechanically verified relational repair was nevertheless required.",
+      "optimized_ocl": "context Trace\ninv DATA_ACCESS_CONTROL_REQUIRED:\n  Set{DataCategory::HEALTH, DataCategory::SPECIAL}->includes(self.context.dataCategory) implies\n  self.events->select(e | e.activityType = ActivityType::DATA_ACCESS)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'access_control_check' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))"
+    },
+    {
+      "name": "CASE_END_RETENTION_VERIFY",
+      "ocl": "context Trace\ninv CASE_END_RETENTION_VERIFY:\nfor all e in events where e.type = CASE_END:\nexists g in events such that\ng.name = 'retention_period_verify' AND\ng.position = BEFORE AND\ng.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "CASE_END",
+        "retention_period_verify"
+      ],
+      "context_terms": [
+        "retention_period"
+      ],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 1.3333,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "CASE_END_RETENTION_VERIFY"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "CASE_END_ERASURE",
+      "ocl": "context Trace\ninv CASE_END_ERASURE:\nfor all e in events where e.type = CASE_END:\nif not context.retention_period.oclIsUndefined() then\nexists g in events such that\ng.name = 'confirm_data_erasure' AND\ng.position = BEFORE AND\ng.order < e.order\nelse\ntrue\nendif",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "CASE_END",
+        "confirm_data_erasure"
+      ],
+      "context_terms": [
+        "retention_period"
+      ],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 1.3333,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "CASE_END_ERASURE"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_COLLECTION_CONSENT_FORBIDDEN",
+      "ocl": "context Trace\ninv DATA_COLLECTION_CONSENT_FORBIDDEN:\nif legal_basis != consent:\nnot exists g where g.name = check_consent",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_COLLECTION",
+        "check_consent"
+      ],
+      "context_terms": [
+        "legal_basis"
+      ],
+      "temporal_terms": [
+        "exists"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.7,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_COLLECTION_CONSENT_FORBIDDEN"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_PROCESSING_ENCRYPTION_FORBIDDEN",
+      "ocl": "context Trace\ninv DATA_PROCESSING_ENCRYPTION_FORBIDDEN:\nif data_category = STANDARD:\nnot exists g where g.name = encryption_applied",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_PROCESSING",
+        "encryption_applied"
+      ],
+      "context_terms": [
+        "data_category"
+      ],
+      "temporal_terms": [
+        "exists"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.75,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_PROCESSING_ENCRYPTION_FORBIDDEN"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_ACCESS_CONTROL_FORBIDDEN",
+      "ocl": "context Trace\ninv DATA_ACCESS_CONTROL_FORBIDDEN:\nif data_category not in {HEALTH, SPECIAL}:\nnot exists g where g.name = access_control_check",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_ACCESS",
+        "access_control_check"
+      ],
+      "context_terms": [
+        "data_category"
+      ],
+      "temporal_terms": [
+        "exists"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.5833,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_ACCESS_CONTROL_FORBIDDEN"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_TRANSFER_THIRD_PARTY_FORBIDDEN",
+      "ocl": "context Trace\ninv DATA_TRANSFER_THIRD_PARTY_FORBIDDEN:\nif has_third_party_recipients = false:\nnot exists g where g.name = check_third_party_agreement",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_TRANSFER",
+        "check_third_party_agreement"
+      ],
+      "context_terms": [
+        "has_third_party_recipients"
+      ],
+      "temporal_terms": [
+        "exists"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.75,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_TRANSFER_THIRD_PARTY_FORBIDDEN"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_TRANSFER_INTERNATIONAL_FORBIDDEN",
+      "ocl": "context Trace\ninv DATA_TRANSFER_INTERNATIONAL_FORBIDDEN:\nif international_transfer != \"third_country\":\nnot exists g where g.name = verify_international_safeguard",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\rules.pdf; C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_TRANSFER",
+        "verify_international_safeguard"
+      ],
+      "context_terms": [
+        "international_transfer"
+      ],
+      "temporal_terms": [
+        "exists"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.75,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_TRANSFER_INTERNATIONAL_FORBIDDEN"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "CASE_START_VERIFY_LEGAL_BASIS_DUPLICATED",
+      "ocl": "context Trace\ninv CASE_START_VERIFY_LEGAL_BASIS_DUPLICATED:\n    for all e where e.type = CASE_START:\n        events where name = CASE_START count <= 1",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "CASE_START",
+        "verify_legal_basis"
+      ],
+      "context_terms": [
+        "legal_basis"
+      ],
+      "temporal_terms": [
+        "for all"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.75,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [],
+      "finding": "",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "CASE_END_MISSING_RETENTION_CONTEXT",
+      "ocl": "context Trace\ninv CASE_END_MISSING_RETENTION_CONTEXT:\n    for all e where e.type = CASE_END:\n        context.retention_period is not undefined",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "CASE_END"
+      ],
+      "context_terms": [
+        "retention_period"
+      ],
+      "temporal_terms": [
+        "for all"
+      ],
+      "complexity": 3,
+      "coverage_score": 0.3333,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "CASE_END_MISSING_RETENTION_CONTEXT"
+      ],
+      "finding": "Missing retention context for CASE_END event",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_COLLECTION_LEGAL_BASIS_FLOW",
+      "ocl": "context Trace\ninv DATA_COLLECTION_LEGAL_BASIS_FLOW:\n    for all e where e.type = CASE_START:\n        exists g where\n            g.name = CASE_START AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "CASE_START",
+        "DATA_COLLECTION"
+      ],
+      "context_terms": [
+        "legal_basis"
+      ],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.45,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_COLLECTION_LEGAL_BASIS_FLOW"
+      ],
+      "finding": "Rule is correct",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_COLLECTION_PURPOSE_REQUIRED",
+      "ocl": "context Trace\ninv DATA_COLLECTION_PURPOSE_REQUIRED:\n    for all e where e.type = CASE_START:\n        exists g where\n            g.name = CASE_START AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "CASE_START",
+        "DATA_COLLECTION"
+      ],
+      "context_terms": [
+        "purpose"
+      ],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.45,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_COLLECTION_PURPOSE_REQUIRED"
+      ],
+      "finding": "Purpose required for data collection",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_PROCESSING_ENCRYPTION_REQUIRED",
+      "ocl": "context Trace\ninv DATA_PROCESSING_ENCRYPTION_REQUIRED:\n    for all e where e.type = DATA_PROCESSING:\n        not exists g where g.name = encryption_applied",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_PROCESSING",
+        "encryption_applied"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "exists",
+        "for all"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.75,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_PROCESSING_ENCRYPTION_REQUIRED"
+      ],
+      "finding": "Encryption required for data processing",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_PROCESSING_LOG_REQUIRED",
+      "ocl": "context Trace\ninv DATA_PROCESSING_LOG_REQUIRED:\n    for all e where e.type = DATA_ACCESS:\n        exists g where\n            g.name = log_processing_activity AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_ACCESS",
+        "DATA_PROCESSING",
+        "log_processing_activity"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 1.5,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_PROCESSING_LOG_REQUIRED"
+      ],
+      "finding": "Log processing activity for data access and processing events.",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_ACCESS_CONTROL_DUPLICATED",
+      "ocl": "context Trace\ninv DATA_ACCESS_CONTROL_DUPLICATED:\n    for all e where e.type = DATA_ACCESS:\n        events where name = access_control_check count <= 1",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_ACCESS",
+        "access_control_check"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "for all"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.5833,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_ACCESS_CONTROL_DUPLICATED"
+      ],
+      "finding": "Duplicate access control check",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_TRANSFER_THIRD_PARTY_REQUIRED",
+      "ocl": "context Trace\ninv DATA_TRANSFER_THIRD_PARTY_REQUIRED:\n    for all e where e.type = DATA_TRANSFER:\n        not exists g where g.name = check_third_party_agreement",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_TRANSFER",
+        "check_third_party_agreement"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "exists",
+        "for all"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.75,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_TRANSFER_THIRD_PARTY_REQUIRED"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_TRANSFER_INTERNATIONAL_REQUIRED",
+      "ocl": "context Trace\ninv DATA_TRANSFER_INTERNATIONAL_REQUIRED:\n    for all e where e.type = AUTOMATED_DECISION:\n        not exists g where g.name = verify_international_safeguard",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "AUTOMATED_DECISION",
+        "DATA_TRANSFER",
+        "verify_international_safeguard"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "exists",
+        "for all"
+      ],
+      "complexity": 4,
+      "coverage_score": 0.95,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "DATA_TRANSFER_INTERNATIONAL_REQUIRED"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "AUTOMATED_DECISION_DISCLOSURE_REQUIRED",
+      "ocl": "context Trace\ninv AUTOMATED_DECISION_DISCLOSURE_REQUIRED:\n    for all e where e.type = AUTOMATED_DECISION:\n        exists g where\n            g.name = automated_logic_disclosure AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "AUTOMATED_DECISION",
+        "automated_logic_disclosure"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 1.2,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "AUTOMATED_DECISION_DISCLOSURE_REQUIRED"
+      ],
+      "finding": "Rule is correct",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_REQUEST_RESPONSE_REQUIRED",
+      "ocl": "context Trace\ninv USER_RIGHT_REQUEST_RESPONSE_REQUIRED:\n    for all e where e.type = USER_RIGHT_REQUEST:\n        exists g where\n            g.name = respond_user_right AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "USER_RIGHT_REQUEST",
+        "respond_user_right"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.4242,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_REQUEST_RESPONSE_REQUIRED"
+      ],
+      "finding": "No finding",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_IDENTITY_VERIFICATION",
+      "ocl": "context Trace\ninv USER_RIGHT_IDENTITY_VERIFICATION:\n    for all e in events:\n        exists g where\n            g.name = respond_user_right AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "respond_user_right"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 6,
+      "coverage_score": 0.3333,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_IDENTITY_VERIFICATION"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_ACCESS_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_ACCESS_COMPLIANCE:\n    for all e in events:\n        exists g where\n            g.name = provide_data_copy AND\n            g.position = AFTER AND\n            g.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "provide_data_copy"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "AFTER",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 6,
+      "coverage_score": 0.5,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_ACCESS_COMPLIANCE"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_PORTABILITY_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_PORTABILITY_COMPLIANCE:\n    for all e where e.type = OTHER:\n        exists g where\n            g.name = generate_interoperable_format AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "OTHER",
+        "generate_interoperable_format"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 1.5,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_PORTABILITY_COMPLIANCE"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_OBJECTION_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_OBJECTION_COMPLIANCE:\n    for all e where e.type = AUTOMATED_DECISION:\n        exists g where\n            g.name = halt_processing_activities AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "AUTOMATED_DECISION",
+        "halt_processing_activities"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.7,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_OBJECTION_COMPLIANCE"
+      ],
+      "finding": "No changes",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_AUTOMATED_DECISION_REVIEW_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_AUTOMATED_DECISION_REVIEW_COMPLIANCE:\n    for all e where e.type = AUTOMATED_DECISION:\n        exists g where\n            g.name = contest_automated_decision AND\n            g.position = AFTER AND\n            g.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "AUTOMATED_DECISION",
+        "contest_automated_decision"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "AFTER",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.7,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_AUTOMATED_DECISION_REVIEW_COMPLIANCE"
+      ],
+      "finding": "Rule is correct",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "USER_RIGHT_INFORMATION_COMPLIANCE",
+      "ocl": "context Trace\ninv USER_RIGHT_INFORMATION_COMPLIANCE:\n    for all e where e.type = DATA_DELETION:\n        exists g where\n            g.name = provide_transparency_details AND\n            g.position = AFTER AND\n            g.order > e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_DELETION",
+        "provide_transparency_details"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "AFTER",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.8333,
+      "status": "CORRECTA",
+      "merge_group": "",
+      "origin_rules": [
+        "USER_RIGHT_INFORMATION_COMPLIANCE"
+      ],
+      "finding": "Existing rule",
+      "optimized_ocl": ""
+    },
+    {
+      "name": "DATA_DELETION_RETENTION_REQUIRED",
+      "ocl": "context Trace\ninv DATA_DELETION_RETENTION_REQUIRED:\n    for all e where e.type = DATA_DELETION:\n        exists g where\n            g.name = erase_data AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_DELETION",
+        "erase_data"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.8333,
+      "status": "FUSIONADA",
+      "merge_group": "MERGED_DATA_DELETION_ERASURE",
+      "origin_rules": [
+        "DATA_DELETION_RETENTION_REQUIRED",
+        "DATA_DELETION_ERASE_REQUIRED"
+      ],
+      "finding": "Deterministic duplicate gate: the extracted preliminary OCL bodies are identical and are represented by one merged invariant. Gemma returned a conservative non-proposal.",
+      "optimized_ocl": "context Trace\ninv MERGED_DATA_DELETION_ERASURE:\n  self.events->select(e | e.activityType = ActivityType::DATA_DELETION)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'erase_data' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))"
+    },
+    {
+      "name": "DATA_DELETION_ERASE_REQUIRED",
+      "ocl": "context Trace\ninv DATA_DELETION_ERASE_REQUIRED:\n    for all e where e.type = DATA_DELETION:\n        exists g where\n            g.name = erase_data AND\n            g.position = BEFORE AND\n            g.order < e.order",
+      "source": "C:\\Users\\Andres.Aguilar\\OneDrive - Universidad de Castilla-La Mancha\\Escritorio\\gdpr_trace\\app\\validation\\validators\\gdpr_enrichment_validator.py",
+      "events": [
+        "DATA_DELETION",
+        "erase_data"
+      ],
+      "context_terms": [],
+      "temporal_terms": [
+        "BEFORE",
+        "exists",
+        "for all",
+        "order",
+        "position"
+      ],
+      "complexity": 8,
+      "coverage_score": 0.8333,
+      "status": "FUSIONADA",
+      "merge_group": "MERGED_DATA_DELETION_ERASURE",
+      "origin_rules": [
+        "DATA_DELETION_RETENTION_REQUIRED",
+        "DATA_DELETION_ERASE_REQUIRED"
+      ],
+      "finding": "Deterministic duplicate gate: the extracted preliminary OCL bodies are identical and are represented by one merged invariant. Gemma returned a conservative non-proposal.",
+      "optimized_ocl": "context Trace\ninv MERGED_DATA_DELETION_ERASURE:\n  self.events->select(e | e.activityType = ActivityType::DATA_DELETION)->forAll(e |\n    self.events->exists(g | g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'erase_data' and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and g.order < e.order))"
+    }
+  ],
+  "suggested_rules": [
+    {
+      "name": "USER_RIGHT_REQUEST_RESTRICTED",
+      "reason": "The mapping explicitly mandates `mark_data_as_restricted` for `USER_RIGHT_REQUEST` in the `AFTER` position, yet this isn't enforced through an OCL invariant. A dedicated invariant ensures this critical rule is consistently applied and detectable during validation, preventing potential data leakage.",
+      "ocl": "context Trace\ninv USER_RIGHT_REQUEST_RESTRICTED:\n  self.events->select(e | e.activityType = ActivityType::USER_RIGHT_REQUEST)->forAll(e |\n    self.events->exists(g |\n      g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'mark_data_as_restricted' and\n      g.oclAsType(GDPREvent).appliesTo = e and\n      g.oclAsType(GDPREvent).position = EventPosition::AFTER and\n      g.order > e.order))",
+      "position": "AFTER"
+    },
+    {
+      "name": "DATACOLLECTION_RECORDPURPOSE",
+      "reason": "The GDPR mapping mandates `record_purpose` be specified *before* `DATA_COLLECTION` attributes. An OCL invariant enforces this positional requirement, ensuring data collection definitions align with GDPR's explicit documentation needs.",
+      "ocl": "context Trace\ninv DATACOLLECTION_RECORDPURPOSE:\n  self.events->select(e | e.activityType = ActivityType::DATA_COLLECTION)->forAll(e |\n    self.events->exists(g |\n      g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'record_purpose' and\n      g.oclAsType(GDPREvent).appliesTo = e and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and\n      g.order < e.order))",
+      "position": "BEFORE"
+    },
+    {
+      "name": "VALIDATE_DATA_DELETION_RETENTION",
+      "reason": "The mapping mandates `record_retention_period` for `DATA_DELETION` in the `BEFORE` position, yet lacks explicit OCL validation. A dedicated invariant ensures this critical requirement is consistently enforced, preventing data deletion without a defined retention period.",
+      "ocl": "context Trace\ninv VALIDATE_DATA_DELETION_RETENTION:\n  self.events->select(e | e.activityType = ActivityType::DATA_DELETION)->forAll(e |\n    self.events->exists(g |\n      g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'record_retention_period' and\n      g.oclAsType(GDPREvent).appliesTo = e and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and\n      g.order < e.order))",
+      "position": "BEFORE"
+    },
+    {
+      "name": "VERIFY_RESTRICTION_LIFT_CONDITIONS",
+      "reason": "The mapping explicitly mandates `verify_restriction_lift_conditions` for `USER_RIGHT_REQUEST` at the `BEFORE` stage, indicating a critical validation step that isn't directly enforced through OCL. A dedicated invariant ensures this requirement is consistently checked during the request processing flow.",
+      "ocl": "context Trace\ninv VERIFY_RESTRICTION_LIFT_CONDITIONS:\n  self.events->select(e | e.activityType = ActivityType::USER_RIGHT_REQUEST)->forAll(e |\n    self.events->exists(g |\n      g.oclIsTypeOf(GDPREvent) and\n      g.oclAsType(GDPREvent).name = 'verify_restriction_lift_conditions' and\n      g.oclAsType(GDPREvent).appliesTo = e and\n      g.oclAsType(GDPREvent).position = EventPosition::BEFORE and\n      g.order < e.order))",
+      "position": "BEFORE"
+    }
+  ]
+}

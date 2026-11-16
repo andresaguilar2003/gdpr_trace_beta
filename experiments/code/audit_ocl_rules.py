@@ -776,7 +776,16 @@ def optimized_rule_cards(records, suggested_rules):
     return cards
 
 
-def build_pdf(records, metrics, event_counts, suggested_rules, llm_summary, output_dir, report_path):
+def build_pdf(
+    records,
+    metrics,
+    event_counts,
+    suggested_rules,
+    llm_summary,
+    output_dir,
+    report_path,
+    report_title="OCL Rules Optimization and Formal Audit",
+):
     styles = getSampleStyleSheet()
     styles.add(
         ParagraphStyle(
@@ -813,7 +822,7 @@ def build_pdf(records, metrics, event_counts, suggested_rules, llm_summary, outp
     )
     story = []
 
-    story.append(Paragraph("OCL Rules Optimization and Formal Audit", styles["TitleCenter"]))
+    story.append(Paragraph(report_title, styles["TitleCenter"]))
     story.append(Paragraph(f"Execution date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", styles["BodyText"]))
     story.append(
         Paragraph(
