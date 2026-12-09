@@ -1,6 +1,7 @@
 # Ignorar outputs generados
 data/output/
 
+
 # Archivos temporales
 *.tmp
 *.log
@@ -28,6 +29,9 @@ experiments/results/
 
 # Ignorar el dataset gigante de Process Mining
 *.xes
+*.xes.gz
+data/Sepsis*
+data/BPI*
 
 # Ignorar archivos de modelos de PyTorch y pesos
 *.pt
