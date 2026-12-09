@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "gdpr_trace_beta"
+version: "1.0.0"
+license: MIT
+authors:
+  - family-names: "Aguilar Pla"
+    given-names: "Andrés"
+    orcid: "https://orcid.org/0009-0006-2601-7128"
+    affiliation: "Universidad de Castilla-La Mancha (UCLM)"
+  - family-names: "Cambronero"
+    given-names: "María Emilia"
+  - family-names: "Cañizares"
+    given-names: "Pablo C."
+  - family-names: "Resinas"
+    given-names: "Manuel"
+  - family-names: "Romero"
+    given-names: "José Raúl"
